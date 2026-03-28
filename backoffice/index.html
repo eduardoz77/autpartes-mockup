@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoNova Parts - Back Office</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="logo">AN</div>
+        <div>
+          <strong>AutoNova Admin</strong>
+          <small>Operación comercial e inventario</small>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="side-link active" data-view="dashboard">Dashboard</button>
+        <button class="side-link" data-view="products">Productos</button>
+        <button class="side-link" data-view="inventory">Inventario</button>
+        <button class="side-link" data-view="orders">Solicitudes</button>
+        <button class="side-link" data-view="pos-sales">Venta presencial</button>
+        <button class="side-link" data-view="web-sales">Venta desde solicitud web</button>
+        <button class="side-link" data-view="payments">Caja y control de cobros</button>
+        <button class="side-link" data-view="customers">Clientes</button>
+        <button class="side-link" data-view="users">Usuarios y roles</button>
+        <button class="side-link" data-view="reports">Reportes</button>
+        <button class="side-link" data-view="settings">Configuración</button>
+      </nav>
+    </aside>
+
+    <div class="workspace">
+      <header class="workspace__topbar">
+        <div>
+          <h1>Back Office</h1>
+          <p>Panel mejorado para mostrar dos canales de venta: mostrador y solicitud web, con cobro presencial y emisión de comprobante.</p>
+        </div>
+        <div class="workspace__actions">
+          <input type="text" placeholder="Buscar producto, pedido o cliente" />
+          <button class="primary-btn">Nuevo producto</button>
+        </div>
+      </header>
+
+      <main class="workspace__content">
+        <section id="dashboard" class="view active">
+          <div class="stats-grid">
+            <article class="card stat"><span>Solicitudes hoy</span><strong>58</strong><small>+14% vs ayer</small></article>
+            <article class="card stat"><span>Ventas mostrador</span><strong>34</strong><small>Canal presencial directo</small></article>
+            <article class="card stat"><span>Pagos registrados</span><strong>S/ 9,420</strong><small>POS / efectivo / Yape</small></article>
+            <article class="card stat"><span>Comprobantes emitidos</span><strong>61</strong><small>Boletas y facturas</small></article>
+          </div>
+
+          <div class="two-columns">
+            <article class="card">
+              <div class="section-row">
+                <h3>Solicitudes recientes</h3>
+                <button class="text-btn" data-view="orders">Ver todas</button>
+              </div>
+              <table>
+                <thead><tr><th>Código</th><th>Cliente</th><th>Estado</th><th>Sucursal</th><th>Total</th></tr></thead>
+                <tbody>
+                  <tr><td>SOL-145</td><td>Juan Pérez</td><td><span class="pill amber">RESERVADO</span></td><td>Lima Centro</td><td>S/ 517</td></tr>
+                  <tr><td>SOL-146</td><td>Maria Torres</td><td><span class="pill blue">EN_REVISION</span></td><td>Callao</td><td>S/ 239</td></tr>
+                  <tr><td>SOL-147</td><td>RUC 2050...</td><td><span class="pill green">PAGADO</span></td><td>Lima Centro</td><td>S/ 1,290</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="section-row">
+                <h3>Atajos operativos</h3>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-card" data-view="pos-sales"><strong>Venta presencial</strong><span>Venta directa en mostrador con cobro y comprobante</span></button>
+                <button class="quick-card" data-view="web-sales"><strong>Solicitud web</strong><span>Convertir reserva en venta pagada</span></button>
+                <button class="quick-card" data-view="inventory"><strong>Inventario</strong><span>Stock, reservas y alertas</span></button>
+                <button class="quick-card" data-view="payments"><strong>Caja y cobros</strong><span>Consulta, conciliación, reimpresión y ajustes</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="products" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Mantenimiento de productos</h2>
+              <p>Catálogo técnico con foco en SKU, OEM, compatibilidad, estado comercial e imágenes.</p>
+            </div>
+            <div class="actions-inline">
+              <button class="secondary-btn">Importar CSV</button>
+              <button class="primary-btn">Nuevo producto</button>
+            </div>
+          </div>
+
+          <div class="two-columns">
+            <article class="card">
+              <h3>Listado</h3>
+              <table>
+                <thead><tr><th>SKU</th><th>Producto</th><th>Marca</th><th>Estado</th><th>Stock</th></tr></thead>
+                <tbody>
+                  <tr><td>BOS-BP220</td><td>Pastilla de freno Bosch</td><td>Bosch</td><td><span class="pill green">ACTIVO</span></td><td>18</td></tr>
+                  <tr><td>NGK-IX7</td><td>Bujía Iridium IX</td><td>NGK</td><td><span class="pill gray">BORRADOR</span></td><td>0</td></tr>
+                  <tr><td>KYB-334420</td><td>Amortiguador Excel-G</td><td>KYB</td><td><span class="pill amber">INACTIVO</span></td><td>4</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card form-card">
+              <h3>Ficha de producto</h3>
+              <div class="form-grid">
+                <label><span>SKU</span><input type="text" value="BOS-BP220" /></label>
+                <label><span>Marca</span><input type="text" value="Bosch" /></label>
+                <label><span>Nombre</span><input type="text" value="Pastilla de freno Bosch BP-220" /></label>
+                <label><span>Estado</span><select><option>ACTIVO</option><option>BORRADOR</option><option>INACTIVO</option></select></label>
+                <label><span>Precio</span><input type="text" value="189.00" /></label>
+                <label><span>Código OEM</span><input type="text" value="04465-YZZR7" /></label>
+              </div>
+              <label><span>Compatibilidad</span><textarea rows="4">Toyota Corolla 2019-2022 / Yaris Cross 2022</textarea></label>
+              <div class="actions-inline">
+                <button class="secondary-btn">Vista previa</button>
+                <button class="primary-btn">Guardar cambios</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="inventory" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Inventario y reservas</h2>
+              <p>Separación clara entre stock disponible, reservado y vendido por sucursal.</p>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <article class="card stat"><span>Disponible</span><strong>1,842</strong><small>Unidades</small></article>
+            <article class="card stat"><span>Reservado</span><strong>97</strong><small>Unidades activas</small></article>
+            <article class="card stat"><span>Vendido hoy</span><strong>124</strong><small>Unidades</small></article>
+            <article class="card stat"><span>Sucursales</span><strong>3</strong><small>Con stock sincronizado</small></article>
+          </div>
+          <article class="card">
+            <table>
+              <thead><tr><th>Producto</th><th>Sucursal</th><th>Disponible</th><th>Reservado</th><th>Vendido</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Pastilla Bosch BP-220</td><td>Lima Centro</td><td>10</td><td>4</td><td>15</td><td><span class="pill amber">Reserva parcial</span></td></tr>
+                <tr><td>Filtro Mann W75/3</td><td>Callao</td><td>32</td><td>0</td><td>7</td><td><span class="pill green">Normal</span></td></tr>
+                <tr><td>Amortiguador KYB</td><td>Lima Centro</td><td>2</td><td>2</td><td>4</td><td><span class="pill red">Crítico</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="orders" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Solicitudes</h2>
+              <p>Listado general de solicitudes generadas desde la web pública.</p>
+            </div>
+          </div>
+          <div class="two-columns">
+            <article class="card">
+              <h3>Listado de pedidos</h3>
+              <table>
+                <thead><tr><th>Código</th><th>Cliente</th><th>Estado</th><th>Vence</th><th>Acción</th></tr></thead>
+                <tbody>
+                  <tr><td>SOL-145</td><td>Juan Pérez</td><td><span class="pill amber">PENDIENTE_PAGO</span></td><td>18:30</td><td><button class="small primary-btn" data-view="web-sales">Abrir caso</button></td></tr>
+                  <tr><td>SOL-146</td><td>Maria Torres</td><td><span class="pill blue">EN_REVISION</span></td><td>--</td><td><button class="small secondary-btn" data-view="web-sales">Revisar</button></td></tr>
+                  <tr><td>SOL-147</td><td>David León</td><td><span class="pill green">PAGADO</span></td><td>--</td><td><button class="small secondary-btn" data-view="web-sales">Entregar</button></td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card form-card">
+              <h3>Estados del flujo web</h3>
+              <ul class="steps">
+                <li class="done">SOLICITADO</li>
+                <li class="done">EN_REVISION</li>
+                <li class="done">RESERVADO</li>
+                <li class="current">PENDIENTE_PAGO_PRESENCIAL</li>
+                <li>PAGADO</li>
+                <li>COMPROBANTE_EMITIDO</li>
+                <li>ENTREGADO</li>
+              </ul>
+              <div class="actions-inline">
+                <button class="secondary-btn">Rechazar</button>
+                <button class="secondary-btn">Cancelar</button>
+                <button class="primary-btn" data-view="web-sales">Atender solicitud</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="pos-sales" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Venta presencial / mostrador</h2>
+              <p>Venta que nace en tienda. Se mejoró la selección de productos, el cobro y la emisión del comprobante dentro del mismo flujo.</p>
+            </div>
+            <div class="actions-inline">
+              <button class="secondary-btn">Buscar cliente</button>
+              <button class="primary-btn">Confirmar venta</button>
+            </div>
+          </div>
+
+          <div class="process-banner">
+            <strong>Canal:</strong> Mostrador / presencial
+            <span>Origen del pedido: atención directa del vendedor</span>
+          </div>
+
+          <div class="pos-layout">
+            <article class="card form-card">
+              <div class="section-row">
+                <h3>Cabecera de venta</h3>
+                <span class="pill blue">VENTA DIRECTA</span>
+              </div>
+              <div class="form-grid">
+                <label><span>Cliente</span><input type="text" value="Cliente mostrador" /></label>
+                <label><span>Documento</span><input type="text" value="00000000" /></label>
+                <label><span>Sucursal</span><select><option>Lima Centro</option><option>Callao</option></select></label>
+                <label><span>Vendedor</span><input type="text" value="vendedor1" /></label>
+                <label><span>Moneda</span><select><option>PEN - Soles</option><option>USD - Dólares</option></select></label>
+                <label><span>Canal</span><select><option>Mostrador</option><option>Caja rápida</option></select></label>
+              </div>
+
+              <div class="section-row gap-top">
+                <h3>Selección de productos</h3>
+                <span class="helper">Búsqueda, sugerencias y agregado rápido</span>
+              </div>
+
+              <div class="sale-search-grid">
+                <input id="pos-search" type="text" placeholder="Buscar por SKU, OEM o nombre de autoparte" />
+                <select id="pos-filter">
+                  <option value="compatibles">Compatibles / más vendidos</option>
+                  <option value="all">Todos los productos</option>
+                </select>
+                <button class="secondary-btn" id="clear-search" type="button">Limpiar</button>
+              </div>
+
+              <div class="product-selector">
+                <div class="selector-panel">
+                  <h4>Sugeridos para venta directa</h4>
+                  <div id="pos-products" class="selector-grid"></div>
+                </div>
+
+                <div class="selector-panel">
+                  <div class="section-row">
+                    <h4>Detalle de venta</h4>
+                    <span class="pill green">Stock validado</span>
+                  </div>
+                  <div id="pos-empty" class="empty-box">Selecciona productos desde la lista de sugerencias para agregarlos al detalle.</div>
+                  <table id="pos-table" class="hidden">
+                    <thead><tr><th>SKU</th><th>Producto</th><th>Cant.</th><th>P. Unit</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody id="pos-items"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="info-note">
+                Flujo directo recomendado: <strong>VENTA_INICIADA → PAGADO → COMPROBANTE_EMITIDO → ENTREGADO</strong>.
+              </div>
+            </article>
+
+            <aside class="card pos-summary">
+              <h3>Cobro y comprobante</h3>
+
+              <div class="summary-stack">
+                <div><span>Subtotal</span><strong id="pos-subtotal">S/ 0.00</strong></div>
+                <div><span>IGV</span><strong id="pos-tax">S/ 0.00</strong></div>
+                <div><span>Total</span><strong class="total-strong" id="pos-total">S/ 0.00</strong></div>
+              </div>
+
+              <div class="form-grid single-column">
+                <label><span>Tipo de comprobante</span><select><option>Boleta</option><option>Factura</option><option>Ticket interno</option></select></label>
+                <label><span>Serie</span><input type="text" value="B001" /></label>
+                <label><span>Correlativo</span><input type="text" value="0001287" /></label>
+                <label><span>Medio de pago</span><select><option>POS</option><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Mixto</option></select></label>
+                <label><span>Monto recibido</span><input type="text" value="0.00" /></label>
+                <label><span>Referencia de pago</span><input type="text" value="POS-009821" /></label>
+                <label><span>Condición</span><select><option>Contado</option><option>Separado con saldo</option></select></label>
+                <label><span>Observación</span><textarea rows="3">Cliente atendido en mostrador, entrega inmediata.</textarea></label>
+              </div>
+
+              <div class="status-chip-row">
+                <span class="chip chip--ok">Pago registrado</span>
+                <span class="chip">Comprobante listo</span>
+                <span class="chip">Entrega inmediata</span>
+              </div>
+
+              <h4>Flujo de estados</h4>
+              <ul class="steps compact">
+                <li class="done">VENTA_INICIADA</li>
+                <li class="done">PAGADO</li>
+                <li class="done">COMPROBANTE_EMITIDO</li>
+                <li class="current">ENTREGA_EN_PROCESO</li>
+                <li>ENTREGADO</li>
+              </ul>
+
+              <div class="actions-inline">
+                <button class="secondary-btn">Guardar borrador</button>
+                <button class="secondary-btn">Emitir comprobante</button>
+                <button class="primary-btn">Cobrar y entregar</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="web-sales" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Venta desde solicitud web</h2>
+              <p>Atención interna cuando el cliente reservó desde la web pública y luego completa la compra en tienda.</p>
+            </div>
+            <div class="actions-inline">
+              <button class="secondary-btn">Ver solicitud original</button>
+              <button class="primary-btn">Convertir en venta</button>
+            </div>
+          </div>
+
+          <div class="process-banner process-banner--web">
+            <strong>Canal:</strong> Web pública
+            <span>Origen del pedido: cliente armó la solicitud en la web y luego el back office confirma pago y emite comprobante</span>
+          </div>
+
+          <div class="web-sale-layout">
+            <article class="card">
+              <div class="section-row">
+                <h3>Solicitud original</h3>
+                <span class="pill amber">RESERVADO</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-box"><span>Código</span><strong>SOL-2026-000145</strong></div>
+                <div class="mini-box"><span>Cliente</span><strong>Juan Pérez</strong></div>
+                <div class="mini-box"><span>Sucursal</span><strong>Lima Centro</strong></div>
+                <div class="mini-box"><span>Reserva vence</span><strong>Hoy 18:30</strong></div>
+              </div>
+
+              <table>
+                <thead><tr><th>SKU</th><th>Producto</th><th>Cant.</th><th>Precio</th><th>Estado stock</th></tr></thead>
+                <tbody>
+                  <tr><td>BOS-BP220</td><td>Pastilla de freno Bosch BP-220</td><td>2</td><td>S/ 189</td><td><span class="pill green">Reservado</span></td></tr>
+                  <tr><td>NGK-IX7</td><td>Bujía NGK Iridium IX</td><td>2</td><td>S/ 70</td><td><span class="pill green">Reservado</span></td></tr>
+                </tbody>
+              </table>
+
+              <div class="timeline-panel">
+                <div class="timeline-step done"><strong>1. SOLICITADO</strong><span>Cliente envió la solicitud desde la web</span></div>
+                <div class="timeline-step done"><strong>2. EN_REVISION</strong><span>Se validó stock, precio y compatibilidad</span></div>
+                <div class="timeline-step done"><strong>3. RESERVADO</strong><span>El producto quedó separado por tiempo limitado</span></div>
+                <div class="timeline-step current"><strong>4. PENDIENTE_PAGO_PRESENCIAL</strong><span>Cliente llega a tienda para pagar</span></div>
+                <div class="timeline-step"><strong>5. PAGADO</strong><span>Back office registra el cobro</span></div>
+                <div class="timeline-step"><strong>6. COMPROBANTE_EMITIDO</strong><span>Se emite boleta o factura</span></div>
+                <div class="timeline-step"><strong>7. ENTREGADO</strong><span>Se entrega y cierra la operación</span></div>
+              </div>
+            </article>
+
+            <aside class="card form-card">
+              <div class="section-row">
+                <h3>Caja / comprobante / cierre</h3>
+                <span class="pill blue">SOLICITUD WEB → VENTA</span>
+              </div>
+
+              <div class="form-grid">
+                <label><span>Pedido</span><input type="text" value="SOL-2026-000145" /></label>
+                <label><span>Atendido por</span><input type="text" value="caja01" /></label>
+                <label><span>Moneda</span><select><option>PEN - Soles</option><option>USD - Dólares</option></select></label>
+                <label><span>Tipo de comprobante</span><select><option>Boleta</option><option>Factura</option></select></label>
+                <label><span>Serie</span><input type="text" value="B001" /></label>
+                <label><span>Correlativo</span><input type="text" value="0000678" /></label>
+                <label><span>Medio de pago</span><select><option>POS</option><option>Efectivo</option><option>Yape</option><option>Transferencia</option><option>Mixto</option></select></label>
+                <label><span>Referencia</span><input type="text" value="VISA-882314" /></label>
+                <label><span>Monto pagado</span><input type="text" value="518.00" /></label>
+                <label><span>Vuelto / saldo</span><input type="text" value="0.00" /></label>
+                <label><span>Canal final</span><select><option>Recojo en tienda</option><option>Entrega asistida</option></select></label>
+                <label><span>Estado de comprobante</span><select><option>Por emitir</option><option>Emitido</option><option>Enviado al cliente</option></select></label>
+              </div>
+
+              <label><span>Observación</span><textarea rows="4">Cliente llegó con su código de reserva. Se confirma pago, se emite boleta y se procede con la entrega inmediata.</textarea></label>
+
+              <div class="summary-stack summary-stack--spaced">
+                <div><span>Total reservado</span><strong>S/ 518.00</strong></div>
+                <div><span>Estado actual</span><strong>PENDIENTE_PAGO_PRESENCIAL</strong></div>
+                <div><span>Siguiente acción</span><strong>Registrar pago → emitir comprobante → entregar</strong></div>
+              </div>
+
+              <div class="status-chip-row">
+                <span class="chip chip--ok">Reserva válida</span>
+                <span class="chip">Pago pendiente</span>
+                <span class="chip">Comprobante configurable</span>
+              </div>
+
+              <div class="actions-inline">
+                <button class="secondary-btn">Extender reserva</button>
+                <button class="secondary-btn">Emitir comprobante</button>
+                <button class="primary-btn">Registrar pago y entregar</button>
+              </div>
+
+              <div class="info-note info-note--accent">
+                Aquí la venta nace en la <strong>web pública</strong>. El back office toma la reserva, confirma el cobro presencial, emite el comprobante y recién cierra la entrega.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="payments" class="view">
+          <div class="section-row">
+            <div>
+              <h2>Caja y control de cobros</h2>
+              <p>Esta opción ya no representa “hacer la venta”. Representa el control posterior: consultar cobros, conciliar caja, reimprimir comprobantes, registrar ajustes, anulaciones y revisar pagos pendientes.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="card stat"><span>Cobros del día</span><strong>S/ 12,840</strong><small>Mostrador + solicitudes web</small></article>
+            <article class="card stat"><span>Comprobantes emitidos</span><strong>61</strong><small>Boletas y facturas</small></article>
+            <article class="card stat"><span>Pendientes por confirmar</span><strong>4</strong><small>Transferencias / mixtos</small></article>
+            <article class="card stat"><span>Diferencia de caja</span><strong>S/ 0.00</strong><small>Cierre preliminar</small></article>
+          </div>
+
+          <div class="two-columns">
+            <article class="card form-card">
+              <h3>Consulta y gestión de cobros</h3>
+              <div class="form-grid">
+                <label><span>Pedido / venta</span><input type="text" value="SOL-145 / VEN-0091" /></label>
+                <label><span>Cliente / documento</span><input type="text" value="Juan Pérez / 46871234" /></label>
+                <label><span>Medio de pago</span><select><option>Todos</option><option>POS</option><option>Efectivo</option><option>Yape</option><option>Transferencia</option><option>Mixto</option></select></label>
+                <label><span>Estado</span><select><option>Todos</option><option>Confirmado</option><option>Pendiente</option><option>Anulado</option></select></label>
+                <label><span>Tipo comprobante</span><select><option>Todos</option><option>Boleta</option><option>Factura</option><option>Ticket interno</option></select></label>
+                <label><span>Serie / número</span><input type="text" value="B001-0001287" /></label>
+                <label><span>Caja</span><select><option>Caja principal</option><option>POS 01</option><option>Caja rápida</option></select></label>
+                <label><span>Responsable</span><input type="text" value="caja01" /></label>
+              </div>
+              <label><span>Observación / ajuste</span><textarea rows="4">Aquí irían acciones de postventa operativa: reimpresión, anulación de comprobante, confirmación de pago pendiente, observaciones de cierre, etc.</textarea></label>
+              <div class="actions-inline">
+                <button class="secondary-btn">Buscar</button>
+                <button class="secondary-btn">Reimprimir comprobante</button>
+                <button class="secondary-btn">Anular comprobante</button>
+                <button class="primary-btn">Confirmar ajuste</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>Movimientos recientes de caja</h3>
+              <table>
+                <thead><tr><th>Origen</th><th>Medio</th><th>Comprobante</th><th>Monto</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>SOL-144</td><td>Yape</td><td>B001-0001281</td><td>S/ 239</td><td><span class="pill green">CONFIRMADO</span></td></tr>
+                  <tr><td>SOL-145</td><td>POS</td><td>B001-0001287</td><td>S/ 517</td><td><span class="pill amber">PENDIENTE CIERRE</span></td></tr>
+                  <tr><td>VEN-0091</td><td>Efectivo</td><td>F001-0000342</td><td>S/ 120</td><td><span class="pill green">CONFIRMADO</span></td></tr>
+                  <tr><td>VEN-0092</td><td>Mixto</td><td>B001-0001289</td><td>S/ 460</td><td><span class="pill blue">POR CONCILIAR</span></td></tr>
+                </tbody>
+              </table>
+
+              <div class="info-note">
+                Sentido correcto de esta pestaña: <strong>no reemplaza la venta</strong>. Sirve para control administrativo posterior del cobro y del comprobante, especialmente útil cuando buscas una operación ya registrada o haces cierre de caja.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="customers" class="view">
+          <div class="section-row"><div><h2>Clientes</h2><p>Historial de solicitudes, compras y datos de contacto.</p></div></div>
+          <article class="card">
+            <table>
+              <thead><tr><th>Cliente</th><th>Documento</th><th>Última compra</th><th>Total pedidos</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Juan Pérez</td><td>46871234</td><td>Hoy</td><td>8</td><td><span class="pill green">Activo</span></td></tr>
+                <tr><td>Maria Torres</td><td>70112233</td><td>Ayer</td><td>3</td><td><span class="pill blue">Nuevo</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="users" class="view">
+          <div class="section-row"><div><h2>Usuarios y roles</h2><p>Control de accesos para ventas, inventario, caja y administración.</p></div></div>
+          <div class="two-columns">
+            <article class="card">
+              <table>
+                <thead><tr><th>Usuario</th><th>Rol</th><th>Sucursal</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>admin</td><td>Administrador</td><td>Global</td><td><span class="pill green">Activo</span></td></tr>
+                  <tr><td>vendedor1</td><td>Ventas</td><td>Lima Centro</td><td><span class="pill green">Activo</span></td></tr>
+                  <tr><td>caja01</td><td>Caja</td><td>Callao</td><td><span class="pill amber">Pendiente</span></td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="card form-card">
+              <h3>Asignación de permisos</h3>
+              <div class="permission-list">
+                <label><input type="checkbox" checked /> Ver pedidos</label>
+                <label><input type="checkbox" checked /> Registrar pagos</label>
+                <label><input type="checkbox" /> Ajustar inventario</label>
+                <label><input type="checkbox" /> Administrar usuarios</label>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="reports" class="view">
+          <div class="section-row"><div><h2>Reportes</h2><p>Mockup para ventas, rotación, reservas vencidas y productos críticos.</p></div></div>
+          <div class="stats-grid">
+            <article class="card stat"><span>Ventas semana</span><strong>S/ 42,800</strong><small>+9%</small></article>
+            <article class="card stat"><span>Reservas expiradas</span><strong>13</strong><small>Revisar causas</small></article>
+            <article class="card stat"><span>Top categorías</span><strong>Frenos</strong><small>32% del total</small></article>
+            <article class="card stat"><span>Productos críticos</span><strong>17</strong><small>Reposición urgente</small></article>
+          </div>
+        </section>
+
+        <section id="settings" class="view">
+          <div class="section-row"><div><h2>Configuración</h2><p>Parámetros operativos del sistema.</p></div></div>
+          <div class="two-columns">
+            <article class="card form-card">
+              <h3>Reglas de reserva</h3>
+              <div class="form-grid">
+                <label><span>Horas de reserva</span><input type="text" value="6" /></label>
+                <label><span>Sucursal por defecto</span><select><option>Lima Centro</option></select></label>
+              </div>
+              <label><span>Mensaje al cliente</span><textarea rows="4">Tu reserva ha sido confirmada. Acércate antes del vencimiento para realizar el pago presencial.</textarea></label>
+            </article>
+            <article class="card form-card">
+              <h3>Estados visibles</h3>
+              <div class="permission-list">
+                <label><input type="checkbox" checked /> Mostrar PENDIENTE_PAGO_PRESENCIAL al cliente</label>
+                <label><input type="checkbox" checked /> Mostrar hora de vencimiento</label>
+                <label><input type="checkbox" checked /> Mostrar sucursal asignada</label>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

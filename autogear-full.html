@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autogear – Car Parts & Accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ══════════════════════════════════════
+   RESET & VARIABLES
+══════════════════════════════════════ */
+:root{
+  --red:#e21c24; --red2:#c0181f;
+  --dark:#111214; --dark2:#1e2025;
+  --gray:#f4f5f7; --gray2:#e8eaed; --gray3:#d1d5db;
+  --text:#1e2025; --muted:#6b7280; --muted2:#9ca3af;
+  --white:#ffffff;
+  --shadow:0 4px 20px rgba(0,0,0,.10);
+  --shadow2:0 8px 30px rgba(0,0,0,.15);
+  --radius:6px; --radius2:10px;
+  --font:'Barlow',sans-serif; --font2:'Barlow Condensed',sans-serif;
+  --transition:.18s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray);color:var(--text);font-size:14px;line-height:1.5}
+a{text-decoration:none;color:inherit}img{max-width:100%;display:block}ul{list-style:none}
+button{cursor:pointer;border:none;font-family:var(--font)}
+input,select{font-family:var(--font)}
+
+/* ══════════════════════════════════════
+   PAGE SYSTEM
+══════════════════════════════════════ */
+.page{display:none}.page.active{display:block}
+.page-enter{animation:pageIn .22s ease-out}
+@keyframes pageIn{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════
+   TOP BAR
+══════════════════════════════════════ */
+.topbar{background:var(--dark);color:#9ca3af;font-size:11.5px;padding:5px 0;position:relative;z-index:200}
+.c{max-width:1280px;margin:auto;padding:0 16px}
+.topbar .c{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar-l,.topbar-r{display:flex;gap:14px;align-items:center}
+.topbar a{color:#9ca3af;transition:var(--transition)}.topbar a:hover{color:#fff}
+.topbar i{margin-right:4px;font-size:10px}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+header{background:#fff;border-bottom:1px solid var(--gray2);position:sticky;top:0;z-index:150;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.header-inner{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--font2);font-size:22px;font-weight:900;color:var(--dark);white-space:nowrap;cursor:pointer}
+.logo-icon{width:34px;height:34px;background:var(--red);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;flex-shrink:0}
+.logo span{color:var(--red)}
+.search-box{flex:1;min-width:220px;display:flex;border:2px solid var(--gray2);border-radius:var(--radius);overflow:hidden;transition:.2s}
+.search-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,28,36,.08)}
+.search-sel{padding:0 10px;background:var(--gray);border-right:1px solid var(--gray2);font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--font);outline:none;border:none;border-right:1px solid var(--gray2)}
+.search-inp{flex:1;border:none;outline:none;padding:9px 12px;font-size:13px}
+.search-go{background:var(--red);color:#fff;border:none;padding:0 18px;font-size:15px;transition:.15s;cursor:pointer}
+.search-go:hover{background:var(--red2)}
+.h-actions{display:flex;gap:5px;align-items:center}
+.h-btn{display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:var(--radius);border:1px solid var(--gray2);background:#fff;font-size:12px;color:var(--text);transition:.15s;position:relative;cursor:pointer;font-weight:500}
+.h-btn i{font-size:15px}
+.h-btn:hover{border-color:var(--red);color:var(--red)}
+.h-btn .bdg{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:9px;font-weight:800;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;transition:.2s}
+.cart-btn{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cart-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cart-btn .bdg{background:var(--red)}
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+nav{background:var(--dark2);position:sticky;top:57px;z-index:140;border-bottom:1px solid #2a2d33}
+.nav-inner{display:flex;align-items:stretch;max-width:1280px;margin:auto;padding:0 16px}
+.cat-btn{display:flex;align-items:center;gap:9px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;min-height:44px;transition:.15s;flex-shrink:0}
+.cat-btn:hover{background:var(--red2)}
+.cat-btn i{font-size:14px}
+.nav-links{display:flex;flex:1}
+.nav-links a{display:flex;align-items:center;gap:4px;padding:0 14px;font-size:13px;font-weight:600;color:#c9d0de;transition:.15s;min-height:44px;border-bottom:2px solid transparent;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--red)}
+.nav-badge{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px}
+.nav-sale{background:#24d18e;color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px}
+.hot-btn{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 16px;color:#ffb020;font-weight:700;font-size:13px;cursor:pointer;min-height:44px}
+.hot-btn i{animation:flicker 1.3s infinite alternate}
+@keyframes flicker{from{opacity:.7;transform:scale(1)}to{opacity:1;transform:scale(1.15)}}
+
+/* ══════════════════════════════════════
+   MEGA MENU
+══════════════════════════════════════ */
+.mega-wrap{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--gray2);box-shadow:var(--shadow2);z-index:180;display:none;animation:dropIn .18s ease-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mega-wrap.open{display:block}
+.mega-inner{max-width:1280px;margin:auto;padding:24px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.mega-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;padding-right:24px;border-right:1px solid var(--gray2)}
+.mega-group{margin-bottom:20px}
+.mega-group h4{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--dark);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--gray2)}
+.mega-group ul li a{display:block;padding:3px 0;font-size:13px;color:var(--muted);transition:.12s}
+.mega-group ul li a:hover{color:var(--red);padding-left:6px}
+.mega-right{padding-left:24px}
+.mega-right h4{font-size:14px;font-weight:800;margin-bottom:14px;color:var(--dark)}
+.best-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.best-card{display:flex;gap:10px;align-items:center;background:var(--gray);border-radius:var(--radius);padding:10px;cursor:pointer;transition:.15s;border:1px solid transparent}
+.best-card:hover{border-color:var(--red);background:#fff5f5}
+.best-card img,.best-card .bc-img{width:52px;height:52px;object-fit:contain;border-radius:4px;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.best-card .bc-info .bc-name{font-size:12px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.best-card .bc-info .bc-price{font-size:13px;font-weight:800;color:var(--red)}
+.best-card .bc-info .bc-old{font-size:11px;color:var(--muted);text-decoration:line-through}
+.best-card .bc-info .bc-badge{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px;display:inline-block;margin-bottom:3px}
+
+/* ══════════════════════════════════════
+   BREADCRUMB
+══════════════════════════════════════ */
+.breadcrumb{background:#fff;border-bottom:1px solid var(--gray2);padding:10px 16px;font-size:12px;color:var(--muted)}
+.breadcrumb .c{display:flex;gap:6px;align-items:center}
+.breadcrumb a{color:var(--muted)}.breadcrumb a:hover{color:var(--red)}
+.breadcrumb i{font-size:9px}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero-wrap{max-width:1280px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:1fr 280px;gap:12px}
+.hero-main{border-radius:var(--radius2);overflow:hidden;position:relative;background:linear-gradient(110deg,#0c1526 0%,#182240 60%,#0c1828 100%);min-height:350px;display:flex;align-items:center;padding:44px 48px;cursor:pointer}
+.hero-car{position:absolute;right:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:center left;opacity:.75}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(92deg,rgba(8,14,28,.97) 38%,rgba(8,14,28,.3) 72%,transparent 100%)}
+.hero-body{position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(226,28,36,.18);border:1px solid rgba(226,28,36,.4);color:#ff6b72;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.6px;margin-bottom:16px;text-transform:uppercase}
+.hero-tag span{width:6px;height:6px;background:var(--red);border-radius:50%;display:block;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:var(--font2);font-size:clamp(30px,3.5vw,50px);font-weight:900;line-height:1.08;color:#fff;text-transform:uppercase;margin-bottom:12px}
+.hero-title em{color:var(--red);font-style:normal}
+.hero-sub{color:#8a9ec0;font-size:13px;margin-bottom:26px;line-height:1.6}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:13px 28px;border-radius:var(--radius);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.6px;transition:.2s}
+.hero-cta:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(226,28,36,.35)}
+.hero-side{display:flex;flex-direction:column;gap:10px}
+.hb{border-radius:var(--radius2);overflow:hidden;position:relative;background:var(--dark2);padding:16px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:.18s;border:1px solid transparent}
+.hb:hover{border-color:rgba(255,255,255,.1);transform:translateX(-2px)}
+.hb-body{flex:1}
+.hb-off{background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.hb-title{color:#fff;font-family:var(--font2);font-weight:800;font-size:16px;line-height:1.2;margin-bottom:5px}
+.hb-link{color:var(--red);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:4px}
+.hb-img-wrap{width:88px;height:68px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ══════════════════════════════════════
+   HERO SLIDER DOTS
+══════════════════════════════════════ */
+.hero-dots{display:flex;gap:6px;margin-top:20px}
+.h-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.2s}
+.h-dot.active{background:var(--red);width:20px;border-radius:4px}
+
+/* ══════════════════════════════════════
+   BRANDS BAR
+══════════════════════════════════════ */
+.brands-bar{max-width:1280px;margin:0 auto 16px;padding:0 16px}
+.brands-inner{background:#fff;border-radius:var(--radius2);box-shadow:var(--shadow);padding:14px 20px;display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 18px;border-radius:var(--radius);cursor:pointer;transition:.15s;min-width:80px;min-height:56px;border:1px solid transparent}
+.brand:hover{background:var(--gray);border-color:var(--gray3)}
+.brand svg{width:60px;height:32px}
+
+/* ══════════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════════ */
+.sec{max-width:1280px;margin:0 auto 22px;padding:0 16px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.sec-title{font-family:var(--font2);font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;color:var(--dark);position:relative;padding-bottom:9px}
+.sec-title::after{content:'';position:absolute;bottom:0;left:0;width:38px;height:3px;background:var(--red);border-radius:2px}
+.sec-controls{display:flex;gap:8px;align-items:center}
+.s-arr{width:32px;height:32px;border:1px solid var(--gray2);background:#fff;border-radius:var(--radius);cursor:pointer;display:grid;place-items:center;color:var(--muted);font-size:13px;transition:.15s}
+.s-arr:hover{border-color:var(--red);color:var(--red);background:#fff5f5}
+.tabs{display:flex;gap:6px}
+.tab{padding:5px 14px;border-radius:999px;border:1px solid var(--gray2);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+.tab:hover,.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ══════════════════════════════════════
+   DEAL CARDS
+══════════════════════════════════════ */
+.deals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.deal{background:#fff;border-radius:var(--radius2);padding:16px;border:1px solid var(--gray2);box-shadow:var(--shadow);display:flex;gap:14px;transition:.2s;position:relative;overflow:hidden}
+.deal::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--red);opacity:0;transition:.2s}
+.deal:hover{border-color:rgba(226,28,36,.35);box-shadow:var(--shadow2)}.deal:hover::before{opacity:1}
+.deal-badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:8px;text-transform:uppercase}
+.deal-badge.pct{background:#ff6f00}
+.deal-img-wrap{width:105px;height:95px;border-radius:var(--radius);background:var(--gray);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.deal-img-wrap svg{width:80px;height:72px}
+.deal-info{flex:1;min-width:0}
+.deal-name{font-weight:700;font-size:13px;line-height:1.4;margin-bottom:7px;color:var(--dark)}
+.stars{display:flex;gap:2px;align-items:center;margin-bottom:7px}
+.stars i{color:#ffb020;font-size:11px}
+.stars span{color:var(--muted);font-size:11px;margin-left:3px}
+.deal-price{margin-bottom:10px}
+.p-old{color:var(--muted);text-decoration:line-through;font-size:12px}
+.p-new{color:var(--red);font-weight:800;font-size:19px;letter-spacing:-.3px}
+.timer{display:flex;gap:4px;margin-bottom:12px;align-items:center}
+.t-blk{background:var(--dark);color:#fff;border-radius:4px;padding:5px 7px;text-align:center;min-width:38px}
+.t-num{font-family:var(--font2);font-size:17px;font-weight:900;line-height:1;display:block}
+.t-lbl{font-size:8px;color:#8a9ec0;text-transform:uppercase;margin-top:1px;display:block}
+.t-sep{color:var(--muted);font-weight:700;font-size:16px;margin-bottom:8px}
+.btn-cart{width:100%;background:var(--red);color:#fff;padding:9px;border-radius:var(--radius);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.6px;transition:.2s}
+.btn-cart:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-cart.added{background:#24d18e}
+
+/* ══════════════════════════════════════
+   PRODUCT CARDS
+══════════════════════════════════════ */
+.prods-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pcard{background:#fff;border-radius:var(--radius2);overflow:hidden;border:1px solid var(--gray2);transition:.2s;cursor:pointer;position:relative}
+.pcard:hover{border-color:rgba(226,28,36,.4);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.pcard-bdg{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:3px;text-transform:uppercase;z-index:1}
+.pcard-bdg.sale{background:#ff6f00}
+.pcard-wish{position:absolute;top:8px;right:8px;width:26px;height:26px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:11px;color:var(--muted);opacity:0;transition:.15s;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);border:none}
+.pcard:hover .pcard-wish{opacity:1}
+.pcard-wish:hover{color:var(--red)}
+.pcard-img{height:130px;display:flex;align-items:center;justify-content:center;background:var(--gray);padding:12px;overflow:hidden}
+.pcard-img svg{transition:.3s}
+.pcard:hover .pcard-img svg{transform:scale(1.06)}
+.pcard-body{padding:11px}
+.pcard-brand{color:var(--muted2);font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:3px;letter-spacing:.4px}
+.pcard-name{font-weight:700;font-size:12px;line-height:1.4;margin-bottom:6px;color:var(--dark)}
+.pcard-stars{display:flex;gap:1px;align-items:center;margin-bottom:6px}
+.pcard-stars i{color:#ffb020;font-size:10px}
+.pcard-stars span{font-size:10px;color:var(--muted);margin-left:2px}
+.pcard-price{font-weight:800;font-size:16px;color:var(--dark);margin-bottom:9px}
+.pcard-price .old{font-size:11px;color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:4px}
+.btn-add{width:100%;background:transparent;border:1px solid var(--red);color:var(--red);padding:7px;border-radius:4px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;transition:.15s}
+.btn-add:hover,.btn-add.added{background:var(--red);color:#fff}
+
+/* ══════════════════════════════════════
+   PROMO BANNERS
+══════════════════════════════════════ */
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.promo{border-radius:var(--radius2);overflow:hidden;position:relative;min-height:170px;cursor:pointer;display:flex;align-items:flex-end;padding:28px 30px;transition:.2s}
+.promo::before{content:'';position:absolute;inset:0;z-index:1;transition:.2s}
+.promo:hover::before{opacity:.85}
+.pb1{background:linear-gradient(110deg,#0e1a30 0%,#1c2d50 100%)}
+.pb1::before{background:linear-gradient(110deg,rgba(10,16,28,.92) 40%,rgba(10,16,28,.4) 100%)}
+.pb2{background:linear-gradient(110deg,#1e1006 0%,#3a1a08 100%)}
+.pb2::before{background:linear-gradient(110deg,rgba(20,10,4,.92) 40%,rgba(20,10,4,.4) 100%)}
+.promo-body{position:relative;z-index:2;color:#fff}
+.promo-off{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:9px;text-transform:uppercase;letter-spacing:.4px}
+.promo-title{font-family:var(--font2);font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.1;margin-bottom:5px}
+.promo-sub{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px}
+.promo-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--dark);font-size:11px;font-weight:800;padding:7px 16px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;transition:.15s}
+.promo-btn:hover{background:var(--red);color:#fff}
+
+/* ══════════════════════════════════════
+   PRODUCT DETAIL PAGE
+══════════════════════════════════════ */
+.pd-wrap{max-width:1280px;margin:0 auto;padding:20px 16px}
+.pd-grid{display:grid;grid-template-columns:260px 1fr 300px;gap:24px;align-items:start}
+.pd-thumbs{display:flex;flex-direction:column;gap:8px}
+.pd-thumb{width:60px;height:60px;border:2px solid var(--gray2);border-radius:var(--radius);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;overflow:hidden;padding:6px}
+.pd-thumb.active,.pd-thumb:hover{border-color:var(--red)}
+.pd-main-img{background:#fff;border:1px solid var(--gray2);border-radius:var(--radius2);display:flex;align-items:center;justify-content:center;padding:30px;min-height:340px;position:relative;overflow:hidden}
+.pd-main-img svg{transition:.3s}
+.pd-main-img:hover svg{transform:scale(1.04)}
+.pd-nav{display:flex;gap:6px;margin-top:12px;justify-content:center}
+.pd-nav-btn{width:34px;height:34px;border:1px solid var(--gray2);background:#fff;border-radius:var(--radius);display:grid;place-items:center;cursor:pointer;transition:.15s;font-size:13px;color:var(--muted)}
+.pd-nav-btn:hover{border-color:var(--red);color:var(--red)}
+.pd-info{}
+.pd-brand-tag{display:inline-block;background:var(--gray);color:var(--muted);font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+.pd-name{font-family:var(--font2);font-size:26px;font-weight:900;line-height:1.15;margin-bottom:10px;color:var(--dark)}
+.pd-meta{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pd-stars{display:flex;gap:2px;align-items:center}
+.pd-stars i{color:#ffb020;font-size:13px}
+.pd-rev{color:var(--muted);font-size:12px;margin-left:4px}
+.pd-sku{color:var(--muted);font-size:12px}
+.pd-price-row{margin-bottom:16px}
+.pd-price{font-size:32px;font-weight:900;color:var(--red);letter-spacing:-.5px}
+.pd-price-note{font-size:12px;color:var(--muted);margin-top:2px}
+.pd-price-note i{color:#24d18e;margin-right:4px}
+.pd-features{margin-bottom:16px}
+.pd-features li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text);margin-bottom:6px;padding:0}
+.pd-features li i{color:var(--red);margin-top:2px;font-size:11px;flex-shrink:0}
+.pd-qty-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.pd-qty-label{font-weight:700;font-size:13px;color:var(--dark)}
+.qty-ctrl{display:flex;align-items:center;border:1px solid var(--gray2);border-radius:var(--radius);overflow:hidden;background:#fff}
+.qty-btn{width:34px;height:36px;background:#fff;border:none;cursor:pointer;font-size:16px;color:var(--dark);transition:.15s;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--gray);color:var(--red)}
+.qty-val{width:44px;text-align:center;border:none;outline:none;font-weight:700;font-size:14px;border-left:1px solid var(--gray2);border-right:1px solid var(--gray2);height:36px;background:#fff}
+.pd-cta-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.btn-addcart{flex:1;background:var(--red);color:#fff;padding:13px 20px;border-radius:var(--radius);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-addcart:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 6px 18px rgba(226,28,36,.3)}
+.btn-buynow{flex:1;background:var(--dark);color:#fff;padding:13px 20px;border-radius:var(--radius);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-buynow:hover{background:#2a2d33}
+.pd-secondary{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.pd-sec-btn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;transition:.12s;font-weight:600}
+.pd-sec-btn:hover{color:var(--red)}
+.pd-sec-btn i{font-size:13px}
+.pd-instock{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.pd-instock i{font-size:10px}
+.pd-share{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.pd-share span{font-size:12px;font-weight:700;color:var(--muted)}
+.share-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--gray2);display:grid;place-items:center;font-size:12px;color:var(--muted);cursor:pointer;transition:.15s}
+.share-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pd-guarantees{border-top:1px solid var(--gray2);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.pd-g-item{display:flex;align-items:flex-start;gap:12px}
+.pd-g-icon{width:36px;height:36px;border-radius:50%;background:var(--gray);display:grid;place-items:center;flex-shrink:0;font-size:15px;color:var(--dark)}
+.pd-g-text .g-title{font-weight:700;font-size:12px;color:var(--dark)}
+.pd-g-text .g-desc{font-size:11px;color:var(--muted)}
+/* Product Detail Sidebar */
+.pd-sidebar{}
+.pd-sidebar .hb{background:var(--gray);border-radius:var(--radius2);padding:14px;display:flex;flex-direction:column;gap:10px;border:none;margin-bottom:14px}
+.pd-sidebar .hb:hover{border-color:var(--red)}
+/* Tabs */
+.pd-tabs{background:#fff;border-radius:var(--radius2);border:1px solid var(--gray2);overflow:hidden;margin-top:24px;grid-column:1/-1}
+.pd-tab-nav{display:flex;border-bottom:1px solid var(--gray2)}
+.pd-tab-btn{padding:14px 20px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;background:none;border-top:none;border-left:none;border-right:none}
+.pd-tab-btn.active{color:var(--red);border-bottom-color:var(--red)}
+.pd-tab-content{display:none;padding:24px}.pd-tab-content.active{display:block}
+.pd-about{font-size:13px;color:#444;line-height:1.7;margin-bottom:16px}
+.pd-desc-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pd-desc-img{border-radius:var(--radius);overflow:hidden;background:var(--gray);height:180px;display:flex;align-items:center;justify-content:center}
+.pd-bullets li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#444;margin-bottom:8px;line-height:1.5}
+.pd-bullets li::before{content:'•';color:var(--red);font-size:18px;line-height:1;flex-shrink:0}
+.pd-tech-table{width:100%;border-collapse:collapse}
+.pd-tech-table tr:nth-child(even) td{background:var(--gray)}
+.pd-tech-table td{padding:9px 12px;font-size:13px;border:1px solid var(--gray2)}
+.pd-tech-table td:first-child{font-weight:700;color:var(--dark);width:200px}
+
+/* Related products */
+.related-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{background:var(--dark2);color:#8a9ec0;margin-top:32px}
+.ft-top{max-width:1280px;margin:auto;padding:30px 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:24px}
+.ft-col h4{color:#fff;font-size:13px;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:.6px}
+.ft-col p{font-size:13px;line-height:1.7;margin-bottom:10px}
+.ft-col ul li{margin-bottom:8px}
+.ft-col ul li a{font-size:13px;color:#8a9ec0;transition:.12s}
+.ft-col ul li a:hover{color:var(--red);padding-left:4px}
+.socials{display:flex;gap:8px;margin-top:14px}
+.socials a{width:32px;height:32px;background:#2a2d33;border-radius:50%;display:grid;place-items:center;color:#8a9ec0;font-size:12px;transition:.15s}
+.socials a:hover{background:var(--red);color:#fff}
+.newsletter{display:flex;margin-top:10px;border-radius:var(--radius);overflow:hidden;border:1px solid #2a2d33}
+.newsletter input{flex:1;background:#2a2d33;border:none;padding:10px 12px;color:#ccc;font-size:13px;outline:none}
+.newsletter button{background:var(--red);color:#fff;border:none;padding:0 16px;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.newsletter button:hover{background:var(--red2)}
+.ft-bottom{border-top:1px solid #2a2d33;max-width:1280px;margin:auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:8px}
+.ft-bottom a{color:#8a9ec0}.ft-bottom a:hover{color:var(--red)}
+.ft-links{display:flex;gap:14px}
+
+/* ══════════════════════════════════════
+   SCROLL TOP + TOAST
+══════════════════════════════════════ */
+.scroll-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:var(--red);color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;z-index:300;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 4px 16px rgba(226,28,36,.4)}
+.scroll-top.show{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--red2);transform:translateY(-2px)}
+#toast{position:fixed;bottom:80px;right:24px;background:var(--dark);color:#fff;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;transform:translateY(16px);opacity:0;transition:.3s;z-index:400;border-left:3px solid #24d18e;display:flex;align-items:center;gap:8px;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1100px){.prods-grid,.related-grid{grid-template-columns:repeat(4,1fr)}.pd-grid{grid-template-columns:220px 1fr}}
+@media(max-width:980px){
+  .hero-wrap{grid-template-columns:1fr}.hero-side{flex-direction:row}
+  .deals-grid{grid-template-columns:1fr 1fr}.prods-grid,.related-grid{grid-template-columns:repeat(3,1fr)}
+  .promo-grid{grid-template-columns:1fr}.ft-top{grid-template-columns:1fr 1fr}
+  .pd-grid{grid-template-columns:1fr;grid-template-areas:'img' 'info' 'side' 'tabs'}
+  .mega-inner{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .deals-grid{grid-template-columns:1fr}.prods-grid,.related-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links a{padding:0 9px;font-size:12px}.header-inner{gap:8px}
+  .search-sel{display:none}.hero-main{padding:30px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     TOPBAR (shared)
+══════════════════════════════════ -->
+<div class="topbar">
+  <div class="c">
+    <div class="topbar-l">
+      <a href="#"><i class="fas fa-phone-alt"></i>+1 (800) 555-0192</a>
+      <a href="#"><i class="fas fa-envelope"></i>support@autogear.com</a>
+    </div>
+    <div class="topbar-r">
+      <a href="#">Track Order</a>
+      <a href="#">Store Locator</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     HEADER (shared)
+══════════════════════════════════ -->
+<header>
+  <div class="c header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon"><i class="fas fa-cog fa-spin-pulse" style="animation:none"></i></div>
+      Auto<span>gear</span>
+    </div>
+    <div class="search-box">
+      <select class="search-sel">
+        <option>All Categories</option>
+        <option>Accessories</option>
+        <option>Auto Parts</option>
+        <option>Body Parts</option>
+        <option>Wheels</option>
+      </select>
+      <input class="search-inp" type="text" placeholder="Search product here...">
+      <button class="search-go"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="h-actions">
+      <button class="h-btn"><i class="fas fa-user"></i><span>Sign In</span></button>
+      <button class="h-btn"><i class="fas fa-bell"></i><span class="bdg">0</span></button>
+      <button class="h-btn"><i class="fas fa-heart"></i><span class="bdg">3</span></button>
+      <button class="h-btn"><i class="fas fa-exchange-alt"></i><span class="bdg">0</span></button>
+      <button class="h-btn cart-btn"><i class="fas fa-shopping-cart"></i><span>My Cart</span><span class="bdg" id="cart-badge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════
+     NAVBAR + MEGA MENU
+══════════════════════════════════ -->
+<nav>
+  <div class="c nav-inner" style="position:relative">
+    <div class="cat-btn" id="cat-btn" onclick="toggleMega()">
+      <i class="fas fa-bars"></i> Shop By Categories
+    </div>
+
+    <!-- MEGA MENU -->
+    <div class="mega-wrap" id="mega-menu">
+      <div class="c">
+        <div class="mega-inner">
+          <div class="mega-cats">
+            <div class="mega-group">
+              <h4>Accessories</h4>
+              <ul>
+                <li><a href="#">Fuel</a></li>
+                <li><a href="#">Gearbox</a></li>
+                <li><a href="#">Steering Parts</a></li>
+                <li><a href="#">Car Seats</a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <h4>Auto Parts</h4>
+              <ul>
+                <li><a href="#">Engine</a></li>
+                <li><a href="#">Spark Plug</a></li>
+                <li><a href="#">Transmission</a></li>
+                <li><a href="#">Brake Parts</a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <h4>Body Parts</h4>
+              <ul>
+                <li><a href="#">Caliper</a></li>
+                <li><a href="#">Clinometer</a></li>
+                <li><a href="#">Dynamometer</a></li>
+                <li><a href="#">Ammeter</a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <h4>Sensors</h4>
+              <ul>
+                <li><a href="#">Camshaft Sensors</a></li>
+                <li><a href="#">Coolant Sensors</a></li>
+                <li><a href="#">Airbag Sensors</a></li>
+                <li><a href="#">Proximity Sensor</a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <h4>Wheels</h4>
+              <ul>
+                <li><a href="#">Forged Wheels</a></li>
+                <li><a href="#">Retro Polka</a></li>
+                <li><a href="#">Steel Wheels</a></li>
+                <li><a href="#">Alloy Wheels</a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <h4>Gauges</h4>
+              <ul>
+                <li><a href="#">Fogs &amp; Indicators</a></li>
+                <li><a href="#">Grills</a></li>
+                <li><a href="#">Headlight</a></li>
+                <li><a href="#">Bumpers</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="mega-right">
+            <h4>Best Selling</h4>
+            <div class="best-grid">
+              <div class="best-card" onclick="showPage('product')">
+                <div class="bc-img"><?xml version="1.0"?><svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="#111" stroke="#cc0000" stroke-width="3"/><circle cx="25" cy="25" r="12" fill="#222"/><circle cx="25" cy="25" r="4" fill="#cc0000"/></svg></div>
+                <div class="bc-info">
+                  <div class="bc-name">Pilot Automotive Universal Fit Black Wit...</div>
+                  <div class="bc-price">72,00 $</div>
+                </div>
+              </div>
+              <div class="best-card" onclick="showPage('product')">
+                <div class="bc-img"><svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="#c0c0c0" stroke="#888" stroke-width="2"/><circle cx="25" cy="25" r="12" fill="#999"/><circle cx="25" cy="25" r="4" fill="#666"/></svg></div>
+                <div class="bc-info">
+                  <div class="bc-badge">-15%</div>
+                  <div class="bc-name">OMP Car Steering Aluminum Spacer Qui...</div>
+                  <div class="bc-old">140,00 $</div>
+                  <div class="bc-price">119,00 $</div>
+                </div>
+              </div>
+              <div class="best-card" onclick="showPage('product')">
+                <div class="bc-img"><svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="18" width="20" height="24" rx="3" fill="#555"/><rect x="10" y="22" width="12" height="14" rx="2" fill="#444"/><rect x="28" y="22" width="12" height="14" rx="2" fill="#444"/><circle cx="16" cy="35" r="5" fill="#333"/><circle cx="34" cy="35" r="5" fill="#333"/></svg></div>
+                <div class="bc-info">
+                  <div class="bc-name">Thrustmaster TH8S Shifter Add-On...</div>
+                  <div class="bc-price">40,00 $</div>
+                </div>
+              </div>
+              <div class="best-card" onclick="showPage('product')">
+                <div class="bc-img"><svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="#ddd" stroke="#aaa" stroke-width="2"/><circle cx="25" cy="25" r="12" fill="#bbb"/><circle cx="25" cy="25" r="4" fill="#888"/></svg></div>
+                <div class="bc-info">
+                  <div class="bc-name">Black Yellow Wheel Cover 13 Inch For Four...</div>
+                  <div class="bc-price">119,00 $</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#" class="active" onclick="showPage('home');return false">Home</a>
+      <a href="#">Shop <i class="fas fa-chevron-down" style="font-size:9px"></i></a>
+      <a href="#">Categories <span class="nav-sale">SALE</span></a>
+      <a href="#">Products <span class="nav-badge">HOT</span></a>
+      <a href="#">Top Deals <i class="fas fa-chevron-down" style="font-size:9px"></i></a>
+      <a href="#">Elements <i class="fas fa-chevron-down" style="font-size:9px"></i></a>
+    </div>
+    <div class="hot-btn"><i class="fas fa-fire"></i> Hot Deals</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════ -->
+<div class="page active page-enter" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-wrap c" style="max-width:1280px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:1fr 280px;gap:12px">
+    <div class="hero-main">
+      <!-- car SVG illustration -->
+      <svg class="hero-car" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:0;bottom:0;width:60%;height:100%;opacity:.18">
+        <ellipse cx="350" cy="330" rx="310" ry="38" fill="#4a6ab0"/>
+        <path d="M80 295 Q130 220 220 195 Q300 155 390 148 Q490 140 560 178 Q630 212 655 268 L655 305 Q630 318 580 322 L140 322 Q105 318 82 305 Z" fill="#3a5a9a"/>
+        <path d="M175 200 Q220 145 305 132 Q390 120 455 148 Q520 172 538 200 L538 248 L175 248 Z" fill="#4a6ab0" opacity=".8"/>
+        <circle cx="195" cy="322" r="52" fill="#1e3060" stroke="#6a8ad0" stroke-width="5"/>
+        <circle cx="195" cy="322" r="26" fill="#0e1a40"/>
+        <circle cx="530" cy="322" r="52" fill="#1e3060" stroke="#6a8ad0" stroke-width="5"/>
+        <circle cx="530" cy="322" r="26" fill="#0e1a40"/>
+        <rect x="170" y="200" width="370" height="12" rx="4" fill="#5a7aaa" opacity=".6"/>
+      </svg>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="hero-tag"><span></span> Welcome to Autogear</div>
+        <h1 class="hero-title" id="hero-title">Track Your<br>Car <em>Service</em><br>Real-Time</h1>
+        <p class="hero-sub" id="hero-sub">This Week Only For World Premier</p>
+        <a href="#" class="hero-cta" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        <div class="hero-dots">
+          <div class="h-dot active" onclick="setSlide(0)"></div>
+          <div class="h-dot" onclick="setSlide(1)"></div>
+          <div class="h-dot" onclick="setSlide(2)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <!-- Banner 1 -->
+      <div class="hb" style="background:linear-gradient(120deg,#1a1a2e,#16213e)">
+        <div class="hb-body">
+          <div class="hb-off">50% Off</div>
+          <div class="hb-title">Mack Vision<br>Headlight</div>
+          <a href="#" class="hb-link" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hb-img-wrap">
+          <svg viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 50 Q22 22 52 18 Q80 20 82 46 Q68 54 50 56 Q28 55 15 50Z" fill="#3a5a9a"/>
+            <path d="M50 18 Q72 16 82 46 Q68 52 54 54 Z" fill="#5a7ac0" opacity=".7"/>
+            <circle cx="28" cy="38" r="12" fill="#ffee88" opacity=".9"/>
+            <circle cx="68" cy="38" r="12" fill="#ffee88" opacity=".9"/>
+            <ellipse cx="28" cy="38" rx="7" ry="7" fill="#fff" opacity=".7"/>
+            <ellipse cx="68" cy="38" rx="7" ry="7" fill="#fff" opacity=".7"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Banner 2 -->
+      <div class="hb" style="background:linear-gradient(120deg,#1a1a1a,#2e2e2e)">
+        <div class="hb-body">
+          <div class="hb-off">55% Off</div>
+          <div class="hb-title">Best Classic<br>Sports Car</div>
+          <a href="#" class="hb-link" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hb-img-wrap">
+          <svg viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="45" cy="60" rx="38" ry="7" fill="#111"/>
+            <path d="M12 52 Q22 34 42 26 Q58 20 72 32 Q84 42 84 54 L70 58 L20 58 Z" fill="#666"/>
+            <path d="M38 26 Q55 20 68 30 Q78 40 76 52 L40 50 Z" fill="#888" opacity=".7"/>
+            <circle cx="28" cy="58" r="12" fill="#333" stroke="#aaa" stroke-width="2"/>
+            <circle cx="66" cy="58" r="12" fill="#333" stroke="#aaa" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Banner 3 -->
+      <div class="hb" style="background:linear-gradient(120deg,#0f1923,#1a3040)">
+        <div class="hb-body">
+          <div class="hb-off">25% Off</div>
+          <div class="hb-title">Wheel Cover<br>For Maruti</div>
+          <a href="#" class="hb-link" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hb-img-wrap">
+          <svg viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="45" cy="35" r="30" fill="#2a3a5a" stroke="#4a6ab0" stroke-width="3"/>
+            <circle cx="45" cy="35" r="18" fill="#1a2a4a" stroke="#3a5a8a" stroke-width="2"/>
+            <circle cx="45" cy="35" r="6" fill="#4a6ab0"/>
+            <line x1="45" y1="6" x2="45" y2="19" stroke="#4a6ab0" stroke-width="2.5"/>
+            <line x1="45" y1="51" x2="45" y2="64" stroke="#4a6ab0" stroke-width="2.5"/>
+            <line x1="16" y1="35" x2="29" y2="35" stroke="#4a6ab0" stroke-width="2.5"/>
+            <line x1="61" y1="35" x2="74" y2="35" stroke="#4a6ab0" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS -->
+  <div class="brands-bar">
+    <div class="brands-inner">
+      <!-- Honda -->
+      <div class="brand">
+        <svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="26" fill="#cc0000">Honda</text>
+        </svg>
+      </div>
+      <!-- Nissan -->
+      <div class="brand">
+        <svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="20" fill="#c3002f" letter-spacing="2">NISSAN</text>
+        </svg>
+      </div>
+      <!-- Subaru -->
+      <div class="brand">
+        <svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#003d8f" letter-spacing="1">SUBARU</text>
+        </svg>
+      </div>
+      <!-- Cadillac -->
+      <div class="brand">
+        <svg viewBox="0 0 110 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="55" y="32" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="14" fill="#1a1a1a" letter-spacing="3">CADILLAC</text>
+        </svg>
+      </div>
+      <!-- Infiniti -->
+      <div class="brand">
+        <svg viewBox="0 0 110 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="55" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13" fill="#1a1a1a" letter-spacing="3">INFINITI</text>
+        </svg>
+      </div>
+      <!-- KIA -->
+      <div class="brand">
+        <svg viewBox="0 0 80 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="40" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#05141f" letter-spacing="4">KIA</text>
+        </svg>
+      </div>
+      <!-- Ford -->
+      <div class="brand">
+        <svg viewBox="0 0 90 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="45" y="34" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="900" font-size="28" fill="#003082">Ford</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEAL OF THE WEEK -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Deal Of The Week</h2>
+      <div class="sec-controls">
+        <button class="s-arr"><i class="fas fa-chevron-left"></i></button>
+        <button class="s-arr"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="deals-grid">
+
+      <div class="deal">
+        <div>
+          <div class="deal-badge pct">-10%</div>
+          <div class="deal-img-wrap">
+            <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="28" width="56" height="20" rx="4" fill="#444"/>
+              <rect x="22" y="18" width="36" height="16" rx="3" fill="#333"/>
+              <circle cx="24" cy="50" r="10" fill="#222" stroke="#666" stroke-width="2"/>
+              <circle cx="56" cy="50" r="10" fill="#222" stroke="#666" stroke-width="2"/>
+              <rect x="30" y="22" width="20" height="8" rx="2" fill="#555"/>
+            </svg>
+          </div>
+        </div>
+        <div class="deal-info">
+          <div class="deal-name">Technaxx Car Alarm With Charging Function TX-100</div>
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(4)</span></div>
+          <div class="deal-price"><div class="p-old">45,00 $</div><div class="p-new">40,50 $</div></div>
+          <div class="timer">
+            <div class="t-blk"><span class="t-num" id="d1">641</span><span class="t-lbl">Days</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="h1">20</span><span class="t-lbl">Hrs</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="m1">14</span><span class="t-lbl">Min</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="s1">25</span><span class="t-lbl">Sec</span></div>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="deal">
+        <div>
+          <div class="deal-badge pct">-9%</div>
+          <div class="deal-img-wrap">
+            <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="8" width="20" height="50" rx="5" fill="#e8a030"/>
+              <rect x="32" y="10" width="16" height="16" rx="3" fill="#f0c060"/>
+              <rect x="28" y="36" width="24" height="6" rx="2" fill="#cc7820"/>
+              <rect x="32" y="48" width="16" height="10" rx="3" fill="#cc7820"/>
+              <text x="40" y="32" text-anchor="middle" fill="#fff" font-size="6" font-weight="bold" font-family="Arial">PENNZOIL</text>
+            </svg>
+          </div>
+        </div>
+        <div class="deal-info">
+          <div class="deal-name">Pennzoil Platinum High Mileage Synthetic Motor Oil</div>
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(4)</span></div>
+          <div class="deal-price"><div class="p-old">50,00 $</div><div class="p-new">45,50 $</div></div>
+          <div class="timer">
+            <div class="t-blk"><span class="t-num" id="d2">631</span><span class="t-lbl">Days</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="h2">20</span><span class="t-lbl">Hrs</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="m2">20</span><span class="t-lbl">Min</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="s2">00</span><span class="t-lbl">Sec</span></div>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="deal">
+        <div>
+          <div class="deal-badge pct">-8%</div>
+          <div class="deal-img-wrap">
+            <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="5" width="20" height="55" rx="5" fill="#cc1a2a"/>
+              <rect x="32" y="7" width="16" height="18" rx="3" fill="#ee3a4a"/>
+              <rect x="28" y="38" width="24" height="6" rx="2" fill="#aa0a1a"/>
+              <rect x="32" y="50" width="16" height="10" rx="3" fill="#aa0a1a"/>
+              <text x="40" y="25" text-anchor="middle" fill="#fff" font-size="5.5" font-weight="bold" font-family="Arial">MOTUL</text>
+              <text x="40" y="34" text-anchor="middle" fill="#ffaa00" font-size="5" font-family="Arial">7100</text>
+            </svg>
+          </div>
+        </div>
+        <div class="deal-info">
+          <div class="deal-name">Motul 7100 20W-50 API Fully Synthetic Engine Oil</div>
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(3)</span></div>
+          <div class="deal-price"><div class="p-old">50,00 $</div><div class="p-new">46,00 $</div></div>
+          <div class="timer">
+            <div class="t-blk"><span class="t-num" id="d3">550</span><span class="t-lbl">Days</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="h3">19</span><span class="t-lbl">Hrs</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="m3">05</span><span class="t-lbl">Min</span></div>
+            <div class="t-sep">:</div>
+            <div class="t-blk"><span class="t-num" id="s3">01</span><span class="t-lbl">Sec</span></div>
+          </div>
+          <button class="btn-cart" onclick="addCart(this)">Add To Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TRENDING COLLECTIONS -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Trending Collections</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="activateTab(this)">Accessories</button>
+        <button class="tab" onclick="activateTab(this)">Body Parts</button>
+        <button class="tab" onclick="activateTab(this)">Auto Parts</button>
+      </div>
+    </div>
+    <div class="prods-grid">
+
+      <div class="pcard" onclick="showPage('product')">
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="35" r="26" fill="#c0c0c0" stroke="#888" stroke-width="2.5"/>
+            <circle cx="40" cy="35" r="16" fill="#888"/>
+            <circle cx="40" cy="35" r="5" fill="#555"/>
+            <line x1="40" y1="10" x2="40" y2="21" stroke="#555" stroke-width="3"/>
+            <line x1="40" y1="49" x2="40" y2="60" stroke="#555" stroke-width="3"/>
+            <line x1="15" y1="35" x2="26" y2="35" stroke="#555" stroke-width="3"/>
+            <line x1="54" y1="35" x2="65" y2="35" stroke="#555" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">Dyemax</div>
+          <div class="pcard-name">Front Brake Disk + Brake Pads For Yamaha YP90</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><span>(2)</span></div>
+          <div class="pcard-price">110,00 $</div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="showPage('product')">
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="35" r="26" fill="#333" stroke="#555" stroke-width="2.5"/>
+            <circle cx="40" cy="35" r="16" fill="#222"/>
+            <path d="M40 10 L44 28 L40 30 L36 28 Z" fill="#666"/>
+            <path d="M40 60 L44 42 L40 40 L36 42 Z" fill="#666"/>
+            <path d="M15 35 L32 31 L34 35 L32 39 Z" fill="#666"/>
+            <path d="M65 35 L48 31 L46 35 L48 39 Z" fill="#666"/>
+            <circle cx="40" cy="35" r="4" fill="#888"/>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">SportShop</div>
+          <div class="pcard-name">New Upgraded 2-Piece Rear Driveshaft &amp; Parts</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div>
+          <div class="pcard-price">32,00 $</div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="showPage('product')">
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="40" height="24" rx="4" fill="#555"/>
+            <rect x="10" y="30" width="16" height="12" rx="3" fill="#444"/>
+            <rect x="54" y="30" width="16" height="12" rx="3" fill="#444"/>
+            <circle cx="18" cy="42" r="7" fill="#333"/>
+            <circle cx="62" cy="42" r="7" fill="#333"/>
+            <rect x="28" y="18" width="24" height="12" rx="2" fill="#666"/>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">RequiStart</div>
+          <div class="pcard-name">Valley Marsh Swift/Drive 4X4 1 Clutch Set</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div>
+          <div class="pcard-price">58,00 $</div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="showPage('product')">
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="20" width="52" height="34" rx="4" fill="#2244aa"/>
+            <rect x="17" y="23" width="42" height="20" rx="3" fill="#3366cc"/>
+            <circle cx="24" cy="55" r="7" fill="#222"/>
+            <circle cx="56" cy="55" r="7" fill="#222"/>
+            <rect x="18" y="46" width="44" height="6" rx="2" fill="#1a3388"/>
+            <text x="38" y="37" text-anchor="middle" fill="#66aaff" font-size="8" font-weight="bold" font-family="Arial">12V</text>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">NextProd</div>
+          <div class="pcard-name">New Hi-Power Mondenhaus Free Battery Module</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div>
+          <div class="pcard-price">130,00 $</div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="showPage('product')">
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="18" width="52" height="36" rx="5" fill="#222"/>
+            <rect x="17" y="21" width="34" height="22" rx="3" fill="#1a3366"/>
+            <rect x="55" y="21" width="8" height="30" rx="2" fill="#333"/>
+            <circle cx="59" cy="29" r="4" fill="#555"/>
+            <rect x="20" y="46" width="44" height="8" rx="3" fill="#111"/>
+            <text x="34" y="36" text-anchor="middle" fill="#5588cc" font-size="6" font-family="Arial">LCD</text>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">AutoStore</div>
+          <div class="pcard-name">Bluetooth Receiver with LCD Screen For Car</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><span>(2)</span></div>
+          <div class="pcard-price">13,00 $</div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="showPage('product')">
+        <span class="pcard-bdg sale">Sale</span>
+        <button class="pcard-wish"><i class="far fa-heart"></i></button>
+        <div class="pcard-img">
+          <svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 52 Q12 30 26 14 Q42 4 58 14 Q72 28 64 52 Z" fill="#ffcc00" opacity=".9"/>
+            <circle cx="40" cy="32" r="14" fill="#ffdd44" stroke="#cc9900" stroke-width="2"/>
+            <circle cx="40" cy="32" r="6" fill="#ffaa00"/>
+            <path d="M18 52 L62 52 L66 60 L14 60 Z" fill="#888"/>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">SmartShop</div>
+          <div class="pcard-name">LED DRL Black Projector Headlights Fitting Kit</div>
+          <div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(3)</span></div>
+          <div class="pcard-price">59,00 $ <span class="old">80,00 $</span></div>
+          <button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROMO BANNERS -->
+  <div class="sec">
+    <div class="promo-grid">
+      <div class="promo pb1">
+        <div class="promo-body">
+          <div class="promo-off">Up To 40% Off</div>
+          <div class="promo-title">Autos Chevrolet<br>Spark 2016</div>
+          <div class="promo-sub">Spark Limited Edition Launched</div>
+          <a href="#" class="promo-btn" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="promo pb2">
+        <div class="promo-body">
+          <div class="promo-off">Up To 55% Off</div>
+          <div class="promo-title">Super All In One<br>Protection</div>
+          <div class="promo-sub">Get Up To 5500$ On A Min Order</div>
+          <a href="#" class="promo-btn" onclick="return false">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATEST PRODUCTS -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">Latest Products</h2>
+      <div class="sec-controls">
+        <button class="s-arr"><i class="fas fa-chevron-left"></i></button>
+        <button class="s-arr"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="prods-grid">
+      <div class="pcard" onclick="showPage('product')"><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="27" fill="#111" stroke="#cc0000" stroke-width="3"/><circle cx="40" cy="35" r="18" fill="#222" stroke="#cc0000" stroke-width="1.5"/><circle cx="40" cy="35" r="7" fill="#333"/><line x1="40" y1="9" x2="40" y2="19" stroke="#cc0000" stroke-width="2"/><line x1="40" y1="51" x2="40" y2="61" stroke="#cc0000" stroke-width="2"/><line x1="14" y1="35" x2="24" y2="35" stroke="#cc0000" stroke-width="2"/><line x1="56" y1="35" x2="66" y2="35" stroke="#cc0000" stroke-width="2"/></svg></div><div class="pcard-body"><div class="pcard-brand">Certify</div><div class="pcard-name">Faizi Automotive Universal Fit Black with Red Outline</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div><div class="pcard-price">85,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+      <div class="pcard" onclick="showPage('product')"><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="26" fill="#c0c0c0" stroke="#888" stroke-width="2"/><circle cx="40" cy="35" r="16" fill="#999"/><path d="M40 10 L43 28 L40 30 L37 28Z" fill="#777"/><path d="M40 60 L43 42 L40 40 L37 42Z" fill="#777"/><path d="M15 35 L32 32 L34 35 L32 38Z" fill="#777"/><path d="M65 35 L48 32 L46 35 L48 38Z" fill="#777"/><circle cx="40" cy="35" r="5" fill="#bbb"/></svg></div><div class="pcard-body"><div class="pcard-brand">AutoStore</div><div class="pcard-name">DMP Car Steering Aluminium Spacer Quick</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><span>(2)</span></div><div class="pcard-price">42,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+      <div class="pcard" onclick="showPage('product')"><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="20" width="32" height="36" rx="4" fill="#555"/><rect x="10" y="26" width="18" height="22" rx="3" fill="#444"/><rect x="52" y="26" width="18" height="22" rx="3" fill="#444"/><circle cx="19" cy="38" r="7" fill="#333"/><circle cx="61" cy="38" r="7" fill="#333"/><rect x="30" y="24" width="20" height="10" rx="2" fill="#666"/></svg></div><div class="pcard-body"><div class="pcard-brand">AutoStore</div><div class="pcard-name">Thrustmaster TMX Shifter Add-On Manual 8x</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(5)</span></div><div class="pcard-price">75,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+      <div class="pcard" onclick="showPage('product')"><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="27" fill="#f0f0f0" stroke="#ccc" stroke-width="3"/><circle cx="40" cy="35" r="18" fill="#ddd" stroke="#aaa" stroke-width="2"/><circle cx="40" cy="35" r="6" fill="#888"/><path d="M40 9 L44 26 L40 28 L36 26Z" fill="#999"/><path d="M40 61 L44 44 L40 42 L36 44Z" fill="#999"/><path d="M14 35 L30 31 L32 35 L30 39Z" fill="#999"/><path d="M66 35 L50 31 L48 35 L50 39Z" fill="#999"/></svg></div><div class="pcard-body"><div class="pcard-brand">RequiStart</div><div class="pcard-name">Black Yellow Wheel Cover 12 Inch For Four-Wheel</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(3)</span></div><div class="pcard-price">28,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+      <div class="pcard" onclick="showPage('product')"><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="38" r="18" fill="#222" stroke="#555" stroke-width="2"/><circle cx="28" cy="38" r="10" fill="#333"/><circle cx="54" cy="28" r="14" fill="#222" stroke="#555" stroke-width="2"/><circle cx="54" cy="28" r="7" fill="#333"/></svg></div><div class="pcard-body"><div class="pcard-brand">QuadCart</div><div class="pcard-name">Subsperts LED Black Projector Headlights Slim</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(6)</span></div><div class="pcard-price">95,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+      <div class="pcard" onclick="showPage('product')"><span class="pcard-bdg">New</span><button class="pcard-wish"><i class="far fa-heart"></i></button><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="5" width="20" height="55" rx="5" fill="#cc1a2a"/><rect x="32" y="7" width="16" height="18" rx="3" fill="#ee3a4a"/><rect x="28" y="38" width="24" height="6" rx="2" fill="#aa0a1a"/><rect x="32" y="50" width="16" height="10" rx="3" fill="#aa0a1a"/><text x="40" y="24" text-anchor="middle" fill="#fff" font-size="5" font-weight="bold" font-family="Arial">MOTUL</text><text x="40" y="33" text-anchor="middle" fill="#ffaa00" font-size="5" font-family="Arial">7100</text></svg></div><div class="pcard-body"><div class="pcard-brand">SmartShop</div><div class="pcard-name">Motul 7100 20W-50 API Fully Synthetic Engine Oil</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div><div class="pcard-price">40,00 $ <span class="old">55,00 $</span></div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+    </div>
+  </div>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: PRODUCT DETAIL
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-product">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="c">
+      <a href="#" onclick="showPage('home');return false">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="#">Accessories</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>New Upgraded 1-Piece Rear Driveshaft &amp; Parts</span>
+    </div>
+  </div>
+
+  <div class="pd-wrap">
+    <div class="pd-grid">
+
+      <!-- LEFT: thumbnails + main image -->
+      <div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div class="pd-thumbs">
+            <div class="pd-thumb active">
+              <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="46" height="46">
+                <circle cx="25" cy="25" r="20" fill="#333" stroke="#555" stroke-width="2"/>
+                <circle cx="25" cy="25" r="12" fill="#222"/>
+                <circle cx="25" cy="25" r="4" fill="#888"/>
+              </svg>
+            </div>
+            <div class="pd-thumb">
+              <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="46" height="46">
+                <circle cx="25" cy="25" r="20" fill="#444" stroke="#666" stroke-width="2"/>
+                <path d="M25 6 L28 22 L25 24 L22 22Z" fill="#777"/>
+                <path d="M25 44 L28 28 L25 26 L22 28Z" fill="#777"/>
+                <circle cx="25" cy="25" r="5" fill="#999"/>
+              </svg>
+            </div>
+            <div class="pd-thumb">
+              <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="46" height="46">
+                <rect x="10" y="18" width="30" height="22" rx="3" fill="#555"/>
+                <circle cx="18" cy="40" r="7" fill="#333" stroke="#666" stroke-width="1.5"/>
+                <circle cx="32" cy="40" r="7" fill="#333" stroke="#666" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="pd-thumb">
+              <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="46" height="46">
+                <circle cx="25" cy="25" r="20" fill="#c0c0c0" stroke="#888" stroke-width="2"/>
+                <circle cx="25" cy="25" r="12" fill="#999"/>
+                <circle cx="25" cy="25" r="4" fill="#666"/>
+              </svg>
+            </div>
+            <div class="pd-thumb">
+              <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="46" height="46">
+                <rect x="12" y="14" width="26" height="28" rx="3" fill="#444"/>
+                <rect x="14" y="16" width="22" height="16" rx="2" fill="#555"/>
+                <circle cx="19" cy="38" r="4" fill="#222"/>
+                <circle cx="31" cy="38" r="4" fill="#222"/>
+              </svg>
+            </div>
+          </div>
+          <div style="flex:1">
+            <div class="pd-main-img" id="pd-main">
+              <svg viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" width="260" height="240">
+                <defs>
+                  <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#555"/>
+                    <stop offset="100%" stop-color="#1a1a1a"/>
+                  </radialGradient>
+                </defs>
+                <!-- Clutch disk -->
+                <circle cx="140" cy="130" r="110" fill="url(#cg)" stroke="#666" stroke-width="4"/>
+                <circle cx="140" cy="130" r="80" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="8 4"/>
+                <circle cx="140" cy="130" r="55" fill="#2a2a2a" stroke="#555" stroke-width="3"/>
+                <circle cx="140" cy="130" r="30" fill="#333" stroke="#666" stroke-width="2"/>
+                <circle cx="140" cy="130" r="14" fill="#444" stroke="#777" stroke-width="2"/>
+                <circle cx="140" cy="130" r="6" fill="#888"/>
+                <!-- Spokes -->
+                <line x1="140" y1="76" x2="140" y2="99" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="140" y1="161" x2="140" y2="184" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="86" y1="130" x2="109" y2="130" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="171" y1="130" x2="194" y2="130" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="99" y1="93" x2="116" y2="109" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="164" y1="151" x2="181" y2="167" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="181" y1="93" x2="164" y2="109" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <line x1="116" y1="151" x2="99" y2="167" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <!-- Bolt holes -->
+                <circle cx="140" cy="52" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+                <circle cx="140" cy="208" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+                <circle cx="62" cy="91" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+                <circle cx="218" cy="91" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+                <circle cx="62" cy="169" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+                <circle cx="218" cy="169" r="6" fill="#111" stroke="#555" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="pd-nav">
+              <button class="pd-nav-btn"><i class="fas fa-chevron-left"></i></button>
+              <button class="pd-nav-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: product info -->
+      <div class="pd-info">
+        <div class="pd-brand-tag">SportShop</div>
+        <h1 class="pd-name">New Upgraded 1-Piece Rear Driveshaft &amp; Parts</h1>
+        <div class="pd-meta">
+          <div class="pd-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span class="pd-rev">(4 Reviews)</span>
+          </div>
+          <span class="pd-sku">SKU: <strong>MCW175</strong></span>
+        </div>
+        <div class="pd-price-row">
+          <div class="pd-price">30,00 $</div>
+          <div class="pd-price-note"><i class="fas fa-truck"></i> Est. Delivery: 2–3 Days</div>
+        </div>
+        <ul class="pd-features">
+          <li><i class="fas fa-check"></i> Bumpers, mirrors, and posters for protection</li>
+          <li><i class="fas fa-check"></i> Air and cabin filters for clean engine intake</li>
+          <li><i class="fas fa-check"></i> Pumps, injectors, and filters for efficient</li>
+        </ul>
+        <div class="pd-qty-row">
+          <span class="pd-qty-label">Qty:</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <input class="qty-val" id="qty" type="text" value="1" readonly>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+          <span style="color:var(--muted);font-size:12px">Max 99 pcs</span>
+        </div>
+        <div class="pd-cta-row">
+          <button class="btn-addcart" onclick="addCart(this)"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+          <button class="btn-buynow"><i class="fas fa-bolt"></i> Buy Now</button>
+        </div>
+        <div class="pd-secondary">
+          <div class="pd-sec-btn"><i class="far fa-heart"></i> Add to Wishlist</div>
+          <div class="pd-sec-btn"><i class="fas fa-balance-scale"></i> Add to Compare</div>
+        </div>
+        <div style="margin-bottom:14px"><span class="pd-instock"><i class="fas fa-circle" style="color:#22c55e;font-size:8px"></i> In Stock</span></div>
+        <div class="pd-share">
+          <span>Share:</span>
+          <div class="share-btn"><i class="fab fa-facebook-f"></i></div>
+          <div class="share-btn"><i class="fab fa-twitter"></i></div>
+          <div class="share-btn"><i class="fab fa-instagram"></i></div>
+          <div class="share-btn"><i class="fab fa-tiktok"></i></div>
+          <div class="share-btn"><i class="fab fa-whatsapp"></i></div>
+          <div class="share-btn"><i class="fab fa-pinterest-p"></i></div>
+          <div class="share-btn"><i class="fas fa-link"></i></div>
+        </div>
+        <div class="pd-guarantees">
+          <div class="pd-g-item">
+            <div class="pd-g-icon"><i class="fas fa-shipping-fast"></i></div>
+            <div class="pd-g-text">
+              <div class="g-title">Free Shipping &amp; Returns</div>
+              <div class="g-desc">Available on all orders above $99</div>
+            </div>
+          </div>
+          <div class="pd-g-item">
+            <div class="pd-g-icon"><i class="fas fa-clock"></i></div>
+            <div class="pd-g-text">
+              <div class="g-title">Estimated Delivery</div>
+              <div class="g-desc">Orders are typically dispatched within 21 hours</div>
+            </div>
+          </div>
+          <div class="pd-g-item">
+            <div class="pd-g-icon"><i class="fas fa-lock"></i></div>
+            <div class="pd-g-text">
+              <div class="g-title">Security Policy</div>
+              <div class="g-desc">Ensuring top-level security for your data and transactions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: sidebar banner -->
+      <div class="pd-sidebar">
+        <div style="background:#fff;border:1px solid var(--gray2);border-radius:var(--radius2);padding:14px;margin-bottom:14px">
+          <div style="background:#f0f0f0;border-radius:var(--radius);padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;height:130px">
+            <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" width="180">
+              <rect x="20" y="20" width="160" height="80" rx="6" fill="#1a2540"/>
+              <rect x="28" y="28" width="100" height="60" rx="4" fill="#243060" opacity=".8"/>
+              <text x="100" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="18" font-weight="900" fill="#fff">SHOP NOW</text>
+            </svg>
+          </div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--red);letter-spacing:.4px;margin-bottom:4px">Save 20% Off</div>
+          <div style="font-family:var(--font2);font-size:18px;font-weight:900;color:var(--dark);margin-bottom:4px">Wheel Cover<br>For Maruti</div>
+          <a href="#" style="font-size:12px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--dark);display:inline-flex" onclick="return false">SHOP NOW <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABS: Description / Product Details -->
+    <div class="pd-tabs" style="margin-top:24px">
+      <div class="pd-tab-nav">
+        <button class="pd-tab-btn active" onclick="switchTab(this,'desc')">Descripción</button>
+        <button class="pd-tab-btn" onclick="switchTab(this,'specs')">Detalles del producto</button>
+      </div>
+      <div class="pd-tab-content active" id="tab-desc">
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">About this item</h3>
+        <p class="pd-about">The Easy One Touch 5 Dash and Windshield Mount is the next generation of our best-selling universal smartphone car mount, engineered to safely enhance your driving experience. The Easy One Touch 5 features our patented Easy One Touch mechanism, which allows you to lock and release smartphones quickly with an easy one-handed motion. Recognized for its superior quality and sleek design, the new Easy One Touch 5 series includes a new finish that complements modern automotive interiors.</p>
+        <div class="pd-desc-imgs">
+          <div class="pd-desc-img">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" width="280">
+              <rect width="300" height="180" fill="#e8eaed"/>
+              <circle cx="150" cy="90" r="55" fill="#c0c0c0" stroke="#888" stroke-width="4"/>
+              <circle cx="150" cy="90" r="35" fill="#888"/>
+              <circle cx="150" cy="90" r="12" fill="#555"/>
+              <text x="150" y="165" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#666">Clutch Disk Assembly</text>
+            </svg>
+          </div>
+          <div class="pd-desc-img">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" width="280">
+              <rect width="300" height="180" fill="#e8eaed"/>
+              <rect x="60" y="40" width="180" height="100" rx="8" fill="#555"/>
+              <circle cx="100" cy="130" r="22" fill="#333" stroke="#666" stroke-width="3"/>
+              <circle cx="200" cy="130" r="22" fill="#333" stroke="#666" stroke-width="3"/>
+              <text x="150" y="165" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#666">Installation View</text>
+            </svg>
+          </div>
+        </div>
+        <ul class="pd-bullets" style="margin-top:16px">
+          <li>EASY ONE TOUCH MECHANISM: Press the locking side arms with a quick one-handed motion and place your smartphone against the trigger button.</li>
+          <li>WIDE COMPATIBILITY: New larger easy one touch button with a universal cradle that fits smartphones and cases of any size.</li>
+          <li>MAGNETIC CORD ORGANIZER: Keep charging cables neatly organized with the magnetic tab located near the bottom tool.</li>
+          <li>TELESCOPIC ARM: The improved telescopic arm now extends from 5 inches to 8 inches to the top of the tool.</li>
+          <li>ADJUSTABLE BOTTOM FOOT: You can easily and securely adjust the bottom foot by squeezing the spring button.</li>
+        </ul>
+      </div>
+      <div class="pd-tab-content" id="tab-specs">
+        <table class="pd-tech-table">
+          <tr><td>Manufacturer</td><td>Machinery</td></tr>
+          <tr><td>Brand</td><td>MCW175</td></tr>
+          <tr><td>Model</td><td>Alpine-A</td></tr>
+          <tr><td>Item Weight</td><td>900 grams</td></tr>
+          <tr><td>Item model number</td><td>527</td></tr>
+          <tr><td>Manufacturer part number</td><td>000567</td></tr>
+          <tr><td>Section Width</td><td>205 Millimetres</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div style="margin-top:28px">
+      <div class="sec-head" style="padding:0">
+        <h2 class="sec-title">También podría interesarle</h2>
+        <div class="sec-controls">
+          <button class="s-arr"><i class="fas fa-chevron-left"></i></button>
+          <button class="s-arr"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="related-grid" style="margin-top:14px">
+        <div class="pcard" onclick="showPage('product')"><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="26" fill="#111" stroke="#cc0000" stroke-width="2.5"/><circle cx="40" cy="35" r="16" fill="#222"/><circle cx="40" cy="35" r="5" fill="#cc0000"/></svg></div><div class="pcard-body"><div class="pcard-brand">Certify</div><div class="pcard-name">Pilot Automotive Universal Fit Black With Red</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px;font-size:10px"><span class="t-num" style="font-size:13px">9</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">05</span><span class="t-lbl">S</span></div></div><div class="pcard-price">72,00 $ <span class="old">90,00 $</span></div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+        <div class="pcard" onclick="showPage('product')"><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="26" fill="#c0c0c0" stroke="#888" stroke-width="2"/><circle cx="40" cy="35" r="16" fill="#999"/><circle cx="40" cy="35" r="5" fill="#666"/></svg></div><div class="pcard-body"><div class="pcard-brand">AutoStore</div><div class="pcard-name">DMP Car Steering Aluminium Spacer Quick</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><span>(2)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">7</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">14</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">30</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">11</span><span class="t-lbl">S</span></div></div><div class="pcard-price">119,00 $ <span class="old">140,00 $</span></div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+        <div class="pcard" onclick="showPage('product')"><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="20" width="32" height="36" rx="4" fill="#555"/><rect x="10" y="26" width="18" height="22" rx="3" fill="#444"/><rect x="52" y="26" width="18" height="22" rx="3" fill="#444"/><circle cx="19" cy="38" r="7" fill="#333"/><circle cx="61" cy="38" r="7" fill="#333"/></svg></div><div class="pcard-body"><div class="pcard-brand">AutoStore</div><div class="pcard-name">Thrustmaster TH8S Shifter Add-On 8x Manual</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(5)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">9</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">25</span><span class="t-lbl">S</span></div></div><div class="pcard-price">40,00 $ <span class="old">55,00 $</span></div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+        <div class="pcard" onclick="showPage('product')"><span class="pcard-bdg">New</span><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="35" r="27" fill="#f0f0f0" stroke="#ccc" stroke-width="3"/><circle cx="40" cy="35" r="16" fill="#ddd"/><circle cx="40" cy="35" r="5" fill="#888"/></svg></div><div class="pcard-body"><div class="pcard-brand">RequiStart</div><div class="pcard-name">XPARER Round LED Headlights PDR Halo Angel</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(5)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">9</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">29</span><span class="t-lbl">S</span></div></div><div class="pcard-price">119,00 $ <span class="old">150,00 $</span></div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+        <div class="pcard" onclick="showPage('product')"><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="52" height="36" rx="5" fill="#222"/><rect x="17" y="21" width="34" height="22" rx="3" fill="#1a3366"/><rect x="20" y="46" width="44" height="8" rx="3" fill="#111"/></svg></div><div class="pcard-body"><div class="pcard-brand">MegaCart</div><div class="pcard-name">AUTO-VOX N10 Extension Cord Dash Cam Red</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(4)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">9</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">S</span></div></div><div class="pcard-price">28,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+
+        <div class="pcard" onclick="showPage('product')"><div class="pcard-img"><svg viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="16" width="50" height="38" rx="5" fill="#1a1a1a"/><rect x="18" y="19" width="44" height="26" rx="4" fill="#2a2a2a"/><circle cx="28" cy="52" r="5" fill="#333"/><circle cx="52" cy="52" r="5" fill="#333"/><rect x="32" y="20" width="16" height="10" rx="2" fill="#cc0000"/></svg></div><div class="pcard-body"><div class="pcard-brand">QuadCart</div><div class="pcard-name">Flexible Honda Pilot Radio 4 Disc CD Player</div><div class="pcard-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(6)</span></div><div style="display:flex;gap:6px;margin-bottom:6px"><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">9</span><span class="t-lbl">D</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">H</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">20</span><span class="t-lbl">M</span></div><div class="t-blk" style="min-width:32px"><span class="t-num" style="font-size:13px">05</span><span class="t-lbl">S</span></div></div><div class="pcard-price">95,00 $</div><button class="btn-add" onclick="addCart(this);event.stopPropagation()">Add To Cart</button></div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-product -->
+
+
+<!-- ══════════════════════════════════
+     FOOTER (shared)
+══════════════════════════════════ -->
+<footer>
+  <div class="ft-top c">
+    <div class="ft-col">
+      <div class="logo" style="color:#fff;margin-bottom:12px"><div class="logo-icon"><i class="fas fa-cog"></i></div>Auto<span>gear</span></div>
+      <p>Your trusted source for quality auto parts and accessories for every make and model.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Sitemap</a></li>
+        <li><a href="#">Track Your Order</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe to get special offers, free giveaways, and deals.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email address...">
+        <button>Go</button>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom c">
+    <span>© 2024 Autogear. All Rights Reserved.</span>
+    <div class="ft-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><i class="fas fa-check-circle" style="color:#24d18e"></i> Item added to cart!</div>
+
+<script>
+/* ─── PAGE SYSTEM ─── */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active','page-enter'));
+  const el=document.getElementById('page-'+id);
+  el.classList.add('active','page-enter');
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeMega();
+}
+
+/* ─── MEGA MENU ─── */
+let megaOpen=false;
+function toggleMega(){megaOpen=!megaOpen;document.getElementById('mega-menu').classList.toggle('open',megaOpen)}
+function closeMega(){megaOpen=false;document.getElementById('mega-menu').classList.remove('open')}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#mega-menu')&&!e.target.closest('#cat-btn'))closeMega();
+});
+
+/* ─── CART ─── */
+let cartCount=0;
+function addCart(btn){
+  cartCount++;
+  const bdg=document.getElementById('cart-badge');
+  bdg.textContent=cartCount;
+  bdg.style.transform='scale(1.5)';
+  setTimeout(()=>bdg.style.transform='',220);
+  showToast();
+  const orig=btn.textContent;
+  btn.classList.add('added');
+  btn.textContent='✓ Added!';
+  setTimeout(()=>{btn.classList.remove('added');btn.textContent=orig;},1300);
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ─── TABS ─── */
+function activateTab(btn){
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchTab(btn,id){
+  btn.closest('.pd-tabs').querySelectorAll('.pd-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.closest('.pd-tabs').querySelectorAll('.pd-tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+/* ─── QTY ─── */
+function changeQty(d){
+  const el=document.getElementById('qty');
+  let v=parseInt(el.value)+d;
+  el.value=Math.max(1,Math.min(99,v));
+}
+
+/* ─── PRODUCT THUMBNAILS ─── */
+document.querySelectorAll('.pd-thumb').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.pd-thumb').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+
+/* ─── SCROLL TOP ─── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('scrollTop').classList.toggle('show',window.scrollY>300);
+});
+
+/* ─── HERO SLIDER ─── */
+const slides=[
+  {title:'Track Your<br>Car <em>Service</em><br>Real-Time',sub:'This Week Only For World Premier'},
+  {title:'Find The Best<br><em>Auto Parts</em><br>Near You',sub:'Over 50,000 Products In Stock'},
+  {title:'Upgrade Your<br>Ride With<br><em>Premium</em> Gear',sub:'Free Shipping On Orders Over $99'},
+];
+let slide=0;
+function setSlide(i){
+  slide=i;
+  document.querySelectorAll('.h-dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+  const t=document.getElementById('hero-title'),s=document.getElementById('hero-sub');
+  t.style.opacity='0';t.style.transform='translateY(10px)';
+  setTimeout(()=>{t.innerHTML=slides[i].title;s.textContent=slides[i].sub;t.style.cssText='opacity:1;transform:none;transition:.4s';},280);
+}
+setInterval(()=>setSlide((slide+1)%slides.length),4500);
+
+/* ─── COUNTDOWN TIMERS ─── */
+const targets=[
+  new Date(Date.now()+641*864e5+20*36e5+14*6e4+25e3),
+  new Date(Date.now()+631*864e5+20*36e5+20*6e4),
+  new Date(Date.now()+550*864e5+19*36e5+5*6e4+1e3),
+];
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  targets.forEach((end,i)=>{
+    const diff=Math.max(0,end-Date.now());
+    const d=Math.floor(diff/864e5),h=Math.floor((diff%864e5)/36e5),m=Math.floor((diff%36e5)/6e4),s=Math.floor((diff%6e4)/1e3);
+    const n=i+1;
+    const de=document.getElementById('d'+n),he=document.getElementById('h'+n),me=document.getElementById('m'+n),se=document.getElementById('s'+n);
+    if(de)de.textContent=d;if(he)he.textContent=pad(h);if(me)me.textContent=pad(m);if(se)se.textContent=pad(s);
+  });
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

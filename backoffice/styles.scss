@@ -1,0 +1,44 @@
+$sidebar: #0f172a;
+$line: #dbe4ef;
+$brand: #1f5eff;
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: $sidebar;
+  color: #dbe5ff;
+  padding: 1.2rem;
+}
+
+.side-link {
+  background: transparent;
+  color: #dbe5ff;
+  border: 0;
+  border-radius: 14px;
+  padding: .85rem 1rem;
+  text-align: left;
+
+  &.active,
+  &:hover {
+    background: rgba(255,255,255,.09);
+  }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 24px;
+  padding: 1.1rem;
+}
+
+.primary-btn {
+  background: $brand;
+  color: #fff;
+  border-radius: 14px;
+  padding: .8rem 1.1rem;
+  border: 0;
+}

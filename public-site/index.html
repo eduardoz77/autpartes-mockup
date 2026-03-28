@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoNova Parts - Portal Público</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__logo">AN</div>
+        <div>
+          <h1>AutoNova Parts</h1>
+          <small>Autopartes, compatibilidad y reserva para recojo</small>
+        </div>
+      </div>
+      <nav class="topbar__nav">
+        <button data-view="home" class="nav-btn active">Inicio</button>
+        <button data-view="catalog" class="nav-btn">Catálogo</button>
+        <button data-view="request-cart" class="nav-btn">Solicitud</button>
+        <button data-view="tracking" class="nav-btn">Seguimiento</button>
+      </nav>
+      <div class="topbar__actions">
+        <button class="ghost-btn" data-view="tracking">Consultar pedido</button>
+        <button class="primary-btn" data-view="request-cart">Reservar para recojo <span id="cart-count">0</span></button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="home" class="view active">
+        <div class="hero">
+          <div class="hero__content">
+            <span class="badge">Diseño sugerido: claro, técnico y confiable</span>
+            <h2>Encuentra la autoparte correcta sin perder tiempo</h2>
+            <p>Buscador por nombre, SKU, código OEM y compatibilidad por vehículo. Ideal para clientes que necesitan rapidez y seguridad antes de acercarse a tienda.</p>
+            <div class="hero__actions">
+              <button class="primary-btn" data-view="catalog">Explorar catálogo</button>
+              <button class="secondary-btn" data-view="tracking">Revisar mi solicitud</button>
+            </div>
+            <div class="hero__highlights">
+              <div class="card stat-card">
+                <strong>+12,500</strong>
+                <span>Productos listados</span>
+              </div>
+              <div class="card stat-card">
+                <strong>3</strong>
+                <span>Sucursales de recojo</span>
+              </div>
+              <div class="card stat-card">
+                <strong>Reserva</strong>
+                <span>Sin pago online al inicio</span>
+              </div>
+            </div>
+          </div>
+          <aside class="card finder">
+            <h3>Buscador rápido</h3>
+            <div class="finder__grid">
+              <label>
+                <span>Marca vehículo</span>
+                <select>
+                  <option>Toyota</option>
+                  <option>Kia</option>
+                  <option>Hyundai</option>
+                </select>
+              </label>
+              <label>
+                <span>Modelo</span>
+                <select>
+                  <option>Corolla</option>
+                  <option>Yaris</option>
+                  <option>Hilux</option>
+                </select>
+              </label>
+              <label>
+                <span>Año</span>
+                <select>
+                  <option>2022</option>
+                  <option>2021</option>
+                  <option>2020</option>
+                </select>
+              </label>
+              <label>
+                <span>Buscar por código</span>
+                <input type="text" placeholder="Ej. OEM-04465-YZZR7" />
+              </label>
+            </div>
+            <button class="primary-btn full">Buscar compatibles</button>
+          </aside>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h3>Categorías destacadas</h3>
+            <p>Una navegación simple, técnica y visualmente limpia para ayudar al cliente a ubicar la pieza correcta.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <article class="card category-card">
+            <h4>Frenos</h4>
+            <p>Pastillas, discos, zapatas, kits y sensores.</p>
+            <button class="text-btn" data-view="catalog">Ver productos</button>
+          </article>
+          <article class="card category-card">
+            <h4>Suspensión</h4>
+            <p>Amortiguadores, brazos, rótulas y terminales.</p>
+            <button class="text-btn" data-view="catalog">Ver productos</button>
+          </article>
+          <article class="card category-card">
+            <h4>Motor</h4>
+            <p>Filtros, correas, empaques, bombas y sensores.</p>
+            <button class="text-btn" data-view="catalog">Ver productos</button>
+          </article>
+          <article class="card category-card">
+            <h4>Eléctrico</h4>
+            <p>Alternadores, baterías, focos, bobinas y relés.</p>
+            <button class="text-btn" data-view="catalog">Ver productos</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="catalog" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Catálogo de autopartes</h2>
+            <p>Diseño sugerido: filtros visibles a la izquierda, resultados claros, ficha técnica resumida y compatibilidad siempre a la vista.</p>
+          </div>
+          <button class="secondary-btn" data-view="request-cart">Ver solicitud</button>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="card filters">
+            <h3>Filtros</h3>
+            <label><span>Categoría</span><select><option>Frenos</option><option>Motor</option><option>Suspensión</option></select></label>
+            <label><span>Marca</span><select><option>Bosch</option><option>Valeo</option><option>NGK</option></select></label>
+            <label><span>Vehículo</span><input type="text" placeholder="Toyota Corolla 2020" /></label>
+            <label><span>Código OEM</span><input type="text" placeholder="OEM-ABC-123" /></label>
+            <label><span>Precio máximo</span><input type="range" min="20" max="1200" value="450" /></label>
+            <button class="primary-btn full">Aplicar filtros</button>
+          </aside>
+
+          <div class="catalog-results">
+            <div class="card toolbar">
+              <strong>Resultados simulados</strong>
+              <div>
+                <button class="ghost-btn small">Compatibles</button>
+                <button class="ghost-btn small">Mayor rotación</button>
+                <button class="ghost-btn small">Stock disponible</button>
+              </div>
+            </div>
+
+            <div class="product-grid" id="product-grid"></div>
+
+            <article class="card product-detail">
+              <div class="product-detail__media">
+                <div class="mock-image">Imagen principal</div>
+                <div class="thumb-row">
+                  <div class="mock-thumb"></div>
+                  <div class="mock-thumb"></div>
+                  <div class="mock-thumb"></div>
+                </div>
+              </div>
+              <div class="product-detail__info">
+                <span class="badge badge--green">Compatible verificado</span>
+                <h3>Pastilla de freno Bosch BP-220</h3>
+                <p class="price">S/ 189.00</p>
+                <ul class="spec-list">
+                  <li><strong>SKU:</strong> BOS-BP220</li>
+                  <li><strong>OEM:</strong> 04465-YZZR7</li>
+                  <li><strong>Compatibilidad:</strong> Toyota Corolla 2019-2022</li>
+                  <li><strong>Recojo:</strong> Lima Centro y Callao</li>
+                </ul>
+                <div class="actions-inline">
+                  <button class="primary-btn add-product" data-product="Pastilla de freno Bosch BP-220">Reservar</button>
+                  <button class="secondary-btn">Comparar</button>
+                </div>
+                <div class="card info-box">
+                  <h4>Diseño sugerido</h4>
+                  <p>En autopartes, la ficha debe priorizar compatibilidad, códigos y disponibilidad por sucursal antes que el texto de marketing.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="request-cart" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Carrito de solicitud / reserva</h2>
+            <p>Este flujo no cobra online. El cliente arma su solicitud y el negocio confirma stock, reserva y pago presencial.</p>
+          </div>
+        </div>
+
+        <div class="request-layout">
+          <div class="card">
+            <h3>Productos solicitados</h3>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="summary-row">
+              <span>Total estimado</span>
+              <strong id="estimated-total">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <form class="card request-form">
+            <h3>Datos del cliente</h3>
+            <div class="form-grid">
+              <label><span>Nombre completo</span><input type="text" placeholder="Juan Pérez" /></label>
+              <label><span>Celular</span><input type="text" placeholder="999 999 999" /></label>
+              <label><span>Correo</span><input type="email" placeholder="correo@cliente.com" /></label>
+              <label><span>Documento</span><input type="text" placeholder="DNI / RUC" /></label>
+              <label><span>Sucursal de recojo</span>
+                <select>
+                  <option>Lima Centro</option>
+                  <option>Callao</option>
+                  <option>San Juan de Lurigancho</option>
+                </select>
+              </label>
+              <label><span>Tipo de atención</span>
+                <select>
+                  <option>Reserva</option>
+                  <option>Cotización</option>
+                  <option>Consulta técnica</option>
+                </select>
+              </label>
+            </div>
+            <label><span>Observaciones</span><textarea rows="4" placeholder="Ej. Mi vehículo es Toyota Corolla 2020 1.8"></textarea></label>
+            <div class="info-banner">
+              Al enviar, tu pedido quedará en <strong>SOLICITADO</strong>. Un asesor confirmará stock y te asignará una reserva temporal para pago presencial.
+            </div>
+            <div class="actions-inline">
+              <button type="button" class="secondary-btn" data-view="catalog">Seguir comprando</button>
+              <button type="button" class="primary-btn" id="submit-request">Enviar solicitud</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="tracking" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Seguimiento de solicitud</h2>
+            <p>Vista simple para que el cliente entienda en qué estado se encuentra su reserva y qué acción sigue.</p>
+          </div>
+        </div>
+
+        <div class="tracking-layout">
+          <div class="card tracking-search">
+            <h3>Consulta tu pedido</h3>
+            <div class="actions-inline">
+              <input type="text" value="SOL-2026-000145" />
+              <button class="primary-btn">Consultar</button>
+            </div>
+          </div>
+
+          <div class="card timeline-card">
+            <h3>Estado actual: <span class="badge badge--amber">PENDIENTE_PAGO_PRESENCIAL</span></h3>
+            <div class="timeline">
+              <div class="timeline__item done"><strong>SOLICITADO</strong><span>Solicitud recibida desde la web</span></div>
+              <div class="timeline__item done"><strong>EN_REVISION</strong><span>Stock y compatibilidad validados</span></div>
+              <div class="timeline__item done"><strong>RESERVADO</strong><span>Producto separado por 6 horas</span></div>
+              <div class="timeline__item current"><strong>PENDIENTE_PAGO_PRESENCIAL</strong><span>Acercarse a tienda o coordinar con asesor</span></div>
+              <div class="timeline__item"><strong>PAGADO</strong><span>Pago registrado por el negocio</span></div>
+              <div class="timeline__item"><strong>ENTREGADO</strong><span>Producto entregado al cliente</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Resumen del pedido</h3>
+            <ul class="spec-list">
+              <li><strong>Número:</strong> SOL-2026-000145</li>
+              <li><strong>Cliente:</strong> Juan Pérez</li>
+              <li><strong>Sucursal:</strong> Lima Centro</li>
+              <li><strong>Total estimado:</strong> S/ 517.00</li>
+              <li><strong>Reserva vence:</strong> Hoy 18:30</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

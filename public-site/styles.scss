@@ -1,0 +1,53 @@
+$bg: #f4f7fb;
+$panel: #ffffff;
+$ink: #172033;
+$muted: #5c6780;
+$line: #dce4ef;
+$brand: #1f5eff;
+$brand-dark: #153fb3;
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: $bg;
+  color: $ink;
+}
+
+.card {
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: 24px;
+  padding: 1.2rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .06);
+}
+
+.primary-btn {
+  background: $brand;
+  color: #fff;
+  border-radius: 14px;
+  padding: .85rem 1.2rem;
+  border: 0;
+
+  &:hover {
+    background: $brand-dark;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.25rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
